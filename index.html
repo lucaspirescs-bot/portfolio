@@ -1564,6 +1564,8 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljm>.ljst,.lj .ljm>.ljan{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .lj .ljm>.ljan{opacity:0}.lj .ljm>.ljan.on{opacity:1}.lj .ljm>.ljst.off{opacity:0}
 ::view-transition-old(lj-mach),::view-transition-new(lj-mach){height:100%;object-fit:contain}
+.mpc .im .bg.tcov{background:#f3f3f3;display:flex;align-items:flex-end;justify-content:center}
+.mpc .im .bg.soonv span{font-size:clamp(28px,4vw,64px)}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1955,6 +1957,12 @@ const phone = (kind,label) => { let l = '';
   else if (kind==='chat') l = '<i class="ln d" style="top:70px"></i><i class="ln c" style="top:116px"></i><i class="ln d" style="top:162px"></i><i class="ln b" style="top:214px;height:90px"></i><i class="ln b" style="bottom:22px"></i>';
   else l = '<i class="ln" style="top:70px;height:34px;border-radius:12px"></i><i class="ln s" style="top:124px"></i><i class="ln s" style="top:150px"></i><i class="ln s" style="top:176px"></i><i class="ln d" style="top:214px"></i><i class="ln b" style="bottom:22px"></i>';
   return `<div class="ph${label==='After'?' af':''}">${label?`<span class="lb2">${label}</span>`:''}${l}</div>`; };
+/* "More projects" cards reuse the exact home covers */
+const MKICK = {laranjinha:'Itaú · Laranjinha'};
+const MCOVER = {
+  'travel-notice': '<div class="bg tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div>',
+  'laranjinha': '<div class="bg ljcov"><i class="lcg" aria-hidden="true"></i><img class="lcm" src="assets/lj/lj-still.webp" alt="" loading="lazy" decoding="async"></div>'
+};
 const LOCKED = new Set(['business-card']);
 /* what the locked slots show until the new cases go up */
 const SOON = { 'my-advisor': {kicker:'Itaú · Laranjinha', title:'Facelift on Laranjinha', sub:'The full case is on its way.', cls:'lj', lbl:'Laranjinha'},
@@ -2023,8 +2031,8 @@ function renderCase2(c, v){
 
   <section class="sec more"><div class="inner">
     ${head('Keep exploring','More projects.')}
-    <div class="mpg">${others.map((k,i)=>{ const o=Object.assign({}, CASES[k], SOON[k]||{}), w=Object.assign({}, V2[k]||{}, SOON[k]||{}); const lk = LOCKED.has(k), tg = lk ? 'div' : 'a'; return `<${tg} class="mpc${lk?' locked':''}"${lk?'':` href="#${k}"`} data-r style="--d:${i*.1}s"><div class="im">${o.cls?`<div class="bg soonv ${o.cls}"><span>${o.lbl}</span></div>`:`<div class="bg" style="background-image:url(${o.bg})"></div>`}${lk||w.tpl?'<span class="soon">Coming soon</span>':''}</div>
-      <p class="k">${w.kicker||''}</p><h3>${o.title}</h3><p class="s">${o.sub}</p>${lk?'':'<span class="go2">View case <i>→</i></span>'}</${tg}>`; }).join('')}</div>
+    <div class="mpg">${others.map((k,i)=>{ const o=Object.assign({}, CASES[k], SOON[k]||{}), w=Object.assign({}, V2[k]||{}, SOON[k]||{}); const lk = LOCKED.has(k), tg = lk ? 'div' : 'a'; return `<${tg} class="mpc${lk?' locked':''}"${lk?'':` href="#${k}"`} data-r style="--d:${i*.1}s"><div class="im">${MCOVER[k]||(o.cls?`<div class="bg soonv ${o.cls}"><span>${o.lbl}</span></div>`:`<div class="bg" style="background-image:url(${o.bg})"></div>`)}${lk||w.tpl?'<span class="soon">Coming soon</span>':''}</div>
+      <p class="k">${w.kicker||MKICK[k]||''}</p><h3>${o.title}</h3><p class="s">${o.sub}</p>${lk?'':'<span class="go2">View case <i>→</i></span>'}</${tg}>`; }).join('')}</div>
     <p class="mpb" data-r><a href="#cases">See all projects</a></p>
   </div></section>
   </div>`;
@@ -2240,8 +2248,8 @@ function renderLJ(c){
 
   <section class="sec more"><div class="inner">
     ${head('Keep exploring','More projects.')}
-    <div class="mpg">${others.map((k,i)=>{ const o=Object.assign({}, CASES[k], SOON[k]||{}), w=Object.assign({}, V2[k]||{}, SOON[k]||{}); const lk = LOCKED.has(k), tg = lk ? 'div' : 'a'; return `<${tg} class="mpc${lk?' locked':''}"${lk?'':` href="#${k}"`} data-r style="--d:${i*.1}s"><div class="im">${o.cls?`<div class="bg soonv ${o.cls}"><span>${o.lbl}</span></div>`:`<div class="bg" style="background-image:url(${o.bg})"></div>`}${lk||w.tpl?'<span class="soon">Coming soon</span>':''}</div>
-      <p class="k">${w.kicker||''}</p><h3>${o.title}</h3><p class="s">${o.sub}</p>${lk?'':'<span class="go2">View case <i>→</i></span>'}</${tg}>`; }).join('')}</div>
+    <div class="mpg">${others.map((k,i)=>{ const o=Object.assign({}, CASES[k], SOON[k]||{}), w=Object.assign({}, V2[k]||{}, SOON[k]||{}); const lk = LOCKED.has(k), tg = lk ? 'div' : 'a'; return `<${tg} class="mpc${lk?' locked':''}"${lk?'':` href="#${k}"`} data-r style="--d:${i*.1}s"><div class="im">${MCOVER[k]||(o.cls?`<div class="bg soonv ${o.cls}"><span>${o.lbl}</span></div>`:`<div class="bg" style="background-image:url(${o.bg})"></div>`)}${lk||w.tpl?'<span class="soon">Coming soon</span>':''}</div>
+      <p class="k">${w.kicker||MKICK[k]||''}</p><h3>${o.title}</h3><p class="s">${o.sub}</p>${lk?'':'<span class="go2">View case <i>→</i></span>'}</${tg}>`; }).join('')}</div>
     <p class="mpb" data-r><a href="#cases">See all projects</a></p>
   </div></section>
   </div>`;
