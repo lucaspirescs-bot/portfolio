@@ -1532,7 +1532,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .ljcov .lcg{position:absolute;left:50%;top:58%;width:95cqmin;height:95cqmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(254,100,32,.55),rgba(254,100,32,.14) 55%,transparent 75%);filter:blur(8px);animation:lcg 7s ease-in-out infinite}
 .ljcov .lcw{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:600 30cqw/1 "Geist",sans-serif;letter-spacing:-.065em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(254,100,32,.22),rgba(254,100,32,0) 80%);-webkit-background-clip:text;background-clip:text;animation:lcw 18s linear infinite alternate}
 .ljcov .lcr{position:absolute;left:50%;top:87cqh;width:62cqmin;height:12cqmin;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(254,100,32,.35);box-shadow:0 0 40px rgba(254,100,32,.25),inset 0 0 30px rgba(254,100,32,.18)}
-.ljcov .lcm{position:absolute;inset:0;display:block}
+.ljcov .lcm{position:absolute;left:50%;top:12cqh;height:108cqh;width:calc(108cqh * 444 / 921);transform:translateX(-50%);animation:lcm 6s ease-in-out infinite;display:block}
 .ljcov .lcf{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,rgba(11,11,12,.85),transparent)}
 @keyframes lcm{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-2.2%)}}
 @keyframes lcg{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
@@ -2143,25 +2143,13 @@ tj('Before','Antes'); tj('After','Depois'); tj('Strategy','Estratégia'); tj('Di
 const ljSrc = () => `assets/lj/showcase-${LANG === 'pt' ? 'pt' : 'en'}`;
 window.ljLang = () => { const v = document.getElementById('ljvid'); if (!v) return; const s = ljSrc(), was = !v.paused, tm = v.currentTime;
   v.poster = s.replace('showcase','poster') + '.jpg'; v.src = s + (innerWidth < 900 ? '-720' : '') + '.mp4'; v.currentTime = tm; if (was) v.play().catch(()=>{}); };
-function hydrate3d(root){ (root||document).querySelectorAll('[data-lj3d]').forEach(e => { if (e.dataset.on) return; e.dataset.on = 1;
-  const hero = e.dataset.lj3d === 'hero', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  e.innerHTML = '<div class="ljfl"><div class="fx"><img class="fr" src="assets/lj/lj-front.webp" alt="" decoding="async"><img class="bk" src="assets/lj/lj-back.webp" alt="" decoding="async"><i class="shd"></i></div></div>';
-  const fx = e.querySelector('.fx'), shd = e.querySelector('.shd'); let tx = 0, ty = 0, mx = 0, my = 0, vis = true; const t0 = performance.now();
-  addEventListener('pointermove', ev => { tx = ev.clientX / innerWidth * 2 - 1; ty = ev.clientY / innerHeight * 2 - 1; }, {passive:true});
-  new IntersectionObserver(es => es.forEach(x => vis = x.isIntersecting)).observe(e);
-  const ez = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  /* hero: intro spin, then hold the front, turn to the back, hold, turn back to the front */
-  const turn = t => { if (reduce) return 0; if (t < 1.8) return 360 * ez(t / 1.8) - 360;
-    const u = (t - 1.8) % 9; if (u < 4) return 0; if (u < 5.2) return 180 * ez((u - 4) / 1.2); if (u < 7.8) return 180; return 180 + 180 * ez((u - 7.8) / 1.2); };
-  const loop = now => { if (!e.isConnected) return; requestAnimationFrame(loop); if (!vis || document.hidden) return;
-    const t = (now - t0) / 1000; mx += (tx - mx) * .06; my += (ty - my) * .06;
-    let ry, rx, py;
-    if (hero) { ry = turn(t) + mx * 14 + Math.min(1, scrollY / innerHeight) * 40; rx = -my * 6; py = reduce ? 0 : Math.sin(t * 1.2) * 8; }
-    else { ry = mx * 7; rx = -my * 4; py = reduce ? 0 : Math.sin(t * 1.1) * 5; }
-    const edge = Math.abs(Math.sin(ry * Math.PI / 180));
-    fx.style.transform = `translateY(${py.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    shd.style.opacity = (edge * .55).toFixed(3); };
-  requestAnimationFrame(loop); }); }
+const IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+function hydrateSpin(root){ (root||document).querySelectorAll('[data-spin]').forEach(e => { if (e.firstChild) return;
+  if (IS_SAFARI) { e.innerHTML = '<img src="assets/lj/laranjinha-spin-safari.webp" alt="" decoding="async">'; return; }
+  const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto';
+  v.src = 'assets/lj/laranjinha-spin.webm'; e.appendChild(v); const pl = () => v.play().catch(()=>{}); pl();
+  new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? pl() : v.pause())).observe(e); }); }
+function hydrate3d(root){ (root||document).querySelectorAll('[data-lj3d]').forEach(e => { if (!e.hasAttribute('data-spin')) e.setAttribute('data-spin',''); }); hydrateSpin(root); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hydrate3d()); else setTimeout(() => hydrate3d(), 0);
 function renderLJ(c){
   const v = LJ, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
