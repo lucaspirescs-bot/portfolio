@@ -2086,7 +2086,7 @@ function c2Index(root){
 const tj = (en, pt) => { if (typeof I18N !== 'undefined' && pt && en !== pt) I18N[en] = pt; return en; };
 const LJ = {
   kicker: tj('Itaú Empresas · Laranjinha','Itaú Empresas · Laranjinha'),
-  meta: [[tj('Role','Papel'), tj('Product Designer','Product Designer')], [tj('Timeline','Período'), '2026'], [tj('Device','Device'), tj('Desktop &amp; mobile','Desktop e mobile')], [tj('Outcome','Resultado'), tj('+60% credentialing','+60% credenciamento'), 1]],
+  meta: [[tj('Role','Papel'), tj('Senior Product Designer','Product Designer Sênior')], [tj('Timeline','Período'), '2026'], [tj('Device','Device'), tj('Desktop &amp; mobile','Desktop e mobile')], [tj('Outcome','Resultado'), tj('+60% credentialing','+60% credenciamento'), 1]],
   read: tj('5 min read','5 min de leitura'),
   tldr: [[tj('Problem','Problema'), tj('Laranjinha, Itaú’s card machine, is one of the strongest offers in business account opening. But the step hid its advantages in a long, fragmented page.','A Laranjinha, a maquininha do Itaú, é uma das ofertas mais fortes da abertura de conta PJ. Mas a etapa escondia os diferenciais numa página longa e fragmentada.')],
          [tj('What I did','O que eu fiz'), tj('Mapped what customers needed to know before signing and redesigned the Laranjinha step as one simple page, on desktop and mobile.','Mapeei o que o cliente precisava saber antes de contratar e redesenhei a etapa da Laranjinha como uma página simples, no desktop e no mobile.')],
@@ -2896,7 +2896,9 @@ dotsEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key ==
 const trT = t => LANG === 'pt' ? (I18N[t] || t) : t;
 const wordsP = t => `<p class="ai-p">${t.split(' ').map((w,k)=>`<span class="w" style="--k:${k}">${w}</span>`).join(' ')}</p>`;
 const EN_ = (h, rl, p, tags) => `<h4 class="ai-t">${h}</h4>${rl ? `<p class="rl">${rl}</p>` : ''}${wordsP(p)}${tags ? `<div class="tags">${tags.map((t,k)=>`<span style="--k:${k}">${t}</span>`).join('')}</div>` : ''}`;
-const entI = i => i ? EN_(trT('Product designer Senior'), '', trT("Acquisition, opening business accounts are my current product. I'm focused on optimizing the acquisition and management processes using data analysis and market insights to enhance product maturity and create long-term value (LTV)."))
+const entI = i => i ? EN_(L('Personalization','Personalização'), L('Senior Product Designer','Product Designer Sênior'),
+    L("In 2026 I focused on the facelifts and on the personalization visioning for Itaú Empresas' web account opening.",'Em 2026 fiquei focado nos facelifts e no visioning de personalização da abertura de conta web Itaú Empresas.'),
+    ['Facelifts', 'Visioning', L('Account opening','Abertura de conta')])
   : EN_(L('AI-First Personalization','Personalização AI-First'), L('AI-first squad · Account opening','Squad AI-first · Abertura de conta'),
     L("In 2027 I'll be working in an AI-first squad that personalizes the account opening journey, guided by experimentation and growth.",'Em 2027 vou atuar em uma squad AI-first que personaliza a jornada de abertura de conta, guiada por experimentação e growth.'),
     ['AI first', L('Experimentation','Experimentação'), 'Growth']);
