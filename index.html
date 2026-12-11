@@ -2510,6 +2510,7 @@ function route2(){
     if (current !== 'home') {
       caseV.classList.remove('on'); caseV.innerHTML=''; home.classList.add('on');
       document.title = 'Lucas Pires · Product Designer'; current = 'home'; observe(home);
+      requestAnimationFrame(() => { fitHero(); if (window.heroGL) window.heroGL(); });
       if (!['cases','about','contact'].includes(h)) scrollTo({top:0,behavior:'auto'});
     }
     if (h === 'cases' || h === 'about' || h === 'contact') requestAnimationFrame(() => navTo(h)); else { const t = document.getElementById(h);
@@ -2635,7 +2636,7 @@ addEventListener('resize', story);
 /* ---------- fit hero photos to the viewport ---------- */
 function fitHero(){
   const body = document.querySelector('.hero-body'), wrap = document.querySelector('.stack-wrap'), intro = document.querySelector('.intro');
-  if (!body || !wrap) return;
+  if (!body || !wrap || !body.clientHeight) return;   /* skip while home is hidden (on a case page) */
   wrap.style.removeProperty('--k');
   const base = parseFloat(getComputedStyle(wrap).getPropertyValue('--k')) || 1;
   const cs = getComputedStyle(body), col = cs.flexDirection === 'column';
@@ -2871,7 +2872,7 @@ const liquid = (cv, isHero) => { if (reduce || !cv) return;
     gl.uniform1f(U('T'), (now - t0) / 1000); gl.uniform2f(U('M'), mx, my); gl.uniform1f(U('H'), h);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cv.classList.add('on');
   }
-  kick();
+  kick(); if (isHero) window.heroGL = kick;
 };
 liquid(document.getElementById('gl'), true);
 liquid(document.getElementById('cgl'), false);
