@@ -1532,7 +1532,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .ljcov .lcg{position:absolute;left:50%;top:58%;width:95cqmin;height:95cqmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(254,100,32,.55),rgba(254,100,32,.14) 55%,transparent 75%);filter:blur(8px);animation:lcg 7s ease-in-out infinite}
 .ljcov .lcw{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:600 30cqw/1 "Geist",sans-serif;letter-spacing:-.065em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(254,100,32,.22),rgba(254,100,32,0) 80%);-webkit-background-clip:text;background-clip:text;animation:lcw 18s linear infinite alternate}
 .ljcov .lcr{position:absolute;left:50%;top:87cqh;width:62cqmin;height:12cqmin;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(254,100,32,.35);box-shadow:0 0 40px rgba(254,100,32,.25),inset 0 0 30px rgba(254,100,32,.18)}
-.ljcov .lcm{position:absolute;left:50%;top:12cqh;height:108cqh;width:calc(108cqh * 444 / 921);transform:translateX(-50%);animation:lcm 6s ease-in-out infinite}
+.ljcov .lcm{position:absolute;inset:0;display:block}
 .ljcov .lcf{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,rgba(11,11,12,.85),transparent)}
 @keyframes lcm{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-2.2%)}}
 @keyframes lcg{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
@@ -1540,6 +1540,12 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 @media (prefers-reduced-motion:reduce){.ljcov .lcm,.ljcov .lcg,.ljcov .lcw{animation:none}}
 .ljspin-v,[data-spin]>video,[data-spin]>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .lj .ljm>video,.lj .ljm>img{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%);animation:ljbob 6s ease-in-out 1.6s infinite}
+.lj .ljm[data-lj3d]{aspect-ratio:.62}
+.lj .ljm[data-lj3d] canvas{animation:ljbob 6s ease-in-out 1.6s infinite;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+.vt-lj #spf .vis.ljcov .lcm{view-transition-name:lj-mach}
+@media (max-width:820px){.vt-lj #spf .vis.ljcov .lcm{view-transition-name:none}.vt-lj .sp-it[data-v="1"] .lcm{view-transition-name:lj-mach}}
+.vt-lj .lj .ljm{view-transition-name:lj-mach}
+::view-transition-group(lj-mach){animation-duration:.85s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1589,10 +1595,10 @@ Product designer at @Itaú</span></h1>
     <div class="sec-intro"><div class="sec-head center"><div><p class="sec-k" data-r>Projects</p><h2 class="sec-t" data-r="words" style="--d:.08s">Selected cases</h2></div><p class="sec-s" data-r style="--d:.3s">My best work that i can share. ;)</p></div></div>
     <div class="sp" id="sp"><div class="sp-stage inner">
       <div class="sp-head sec-head"><nav class="sp-tabs" data-r style="--d:.2s" aria-label="Cases"><button type="button" data-k="0" aria-current="true"><span class="ar">01</span>Travel notice</button><button type="button" data-k="1"><span class="ar">02</span>Laranjinha</button><button type="button" data-k="2"><span class="ar">03</span>New case</button></nav></div>
-      <a class="sp-media" data-r style="--d:.15s" id="spm" href="#travel-notice" aria-label="View case"><div class="sp-frame" id="spf"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcm" data-spin aria-hidden="true"></span></div><div class="vis soonv nw"><span>New case</span></div></div><span class="cnt" id="spc">01 / 03</span><span class="sp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
+      <a class="sp-media" data-r style="--d:.15s" id="spm" href="#travel-notice" aria-label="View case"><div class="sp-frame" id="spf"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcm" data-lj3d="card" aria-hidden="true"></span></div><div class="vis soonv nw"><span>New case</span></div></div><span class="cnt" id="spc">01 / 03</span><span class="sp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
       <div class="sp-list" data-r style="--d:.3s">
         <article class="sp-it on" data-v="0" data-href="#travel-notice"><a class="thumb" href="#travel-notice" aria-label="View case"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div></a><p class="co ln"><span>Bradesco · 2025</span></p><h3 class="ln d1"><span>Facelift on the Travel notice feature</span></h3><p class="ds ln d2"><span>Reducing wrongful card blocks abroad with a simple, conversational flow.</span></p><div class="mt ln d3"><div class="mtr"><div><b>30x</b><span>Insurance sales</span></div><div><b>-50%</b><span>Complaints</span></div></div></div><div class="ln d4"><div><a class="go2" href="#travel-notice">View case ↗</a></div></div></article>
-        <article class="sp-it" data-v="1" data-href="#laranjinha"><a class="thumb" href="#laranjinha" aria-label="View case"><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcm" data-spin aria-hidden="true"></span></div></a><p class="co ln"><span>Itaú · 2026</span></p><h3 class="ln d1"><span>Facelift on Laranjinha</span></h3><p class="ds ln d2"><span>Turning Itaú’s card machine into a clear offer inside business account opening.</span></p><div class="mt ln d3"><div class="mtr"><div><b>+60%</b><span>Credentialing</span></div></div></div><div class="ln d4"><div><a class="go2" href="#laranjinha">View case ↗</a></div></div></article>
+        <article class="sp-it" data-v="1" data-href="#laranjinha"><a class="thumb" href="#laranjinha" aria-label="View case"><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcm" data-lj3d="card" aria-hidden="true"></span></div></a><p class="co ln"><span>Itaú · 2026</span></p><h3 class="ln d1"><span>Facelift on Laranjinha</span></h3><p class="ds ln d2"><span>Turning Itaú’s card machine into a clear offer inside business account opening.</span></p><div class="mt ln d3"><div class="mtr"><div><b>+60%</b><span>Credentialing</span></div></div></div><div class="ln d4"><div><a class="go2" href="#laranjinha">View case ↗</a></div></div></article>
         <article class="sp-it" data-v="2" data-href=""><a class="thumb" aria-label="Coming soon"><div class="vis soonv nw"><span>New case</span></div></a><p class="co ln"><span>New case</span></p><h3 class="ln d1"><span>Something new is coming</span></h3><p class="ds ln d2"><span>A new case will be published here soon.</span></p><div class="ln d4"><div><span class="soon">Coming soon</span></div></div></article>
       </div>
       <p class="sp-prog" aria-hidden="true"><span>Scroll</span> <b><i></i></b></p>
@@ -2123,12 +2129,18 @@ const ljSrc = () => `assets/lj/showcase-${LANG === 'pt' ? 'pt' : 'en'}`;
 window.ljLang = () => { const v = document.getElementById('ljvid'); if (!v) return; const s = ljSrc(), was = !v.paused, tm = v.currentTime;
   v.poster = s.replace('showcase','poster') + '.jpg'; v.src = s + (innerWidth < 900 ? '-720' : '') + '.mp4'; v.currentTime = tm; if (was) v.play().catch(()=>{}); };
 const IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+function hydrate3d(root){ (root||document).querySelectorAll('[data-lj3d]').forEach(e => { if (e.dataset.on) return; e.dataset.on = 1;
+  const mode = e.dataset.lj3d, opt = mode === 'card' ? {mode, zoom:1.12, shift:-.3} : {mode, zoom:1.12};
+  let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(_){}
+  const fb = () => { e.setAttribute('data-spin',''); hydrateSpin(e.parentNode); };
+  if (!ok) return fb();
+  import('./assets/lj/lj3d.js').then(m => m.mount(e, opt)).catch(fb); }); }
 function hydrateSpin(root){ (root||document).querySelectorAll('[data-spin]').forEach(e => { if (e.firstChild) return;
   if (IS_SAFARI) { e.innerHTML = '<img src="assets/lj/laranjinha-spin-safari.webp" alt="" decoding="async">'; return; }
   const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto';
   v.src = 'assets/lj/laranjinha-spin.webm'; e.appendChild(v); const pl = () => v.play().catch(()=>{}); pl();
   new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? pl() : v.pause())).observe(e); }); }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hydrateSpin()); else setTimeout(() => hydrateSpin(), 0);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hydrate3d()); else setTimeout(() => hydrate3d(), 0);
 function renderLJ(c){
   const v = LJ, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
   const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha'));
@@ -2141,7 +2153,7 @@ function renderLJ(c){
   <nav class="cidx" aria-label="On this page">${idx.map(x=>`<a href="#${x[0]}" data-t="${x[0]}"><i></i><span>${x[1]}</span></a>`).join('')}</nav>
   <header class="ljh">
     <div class="ljglow" aria-hidden="true"></div>
-    <div class="ljstage" aria-hidden="true"><div class="ljfloor"></div><div class="ljm" data-spin></div></div>
+    <div class="ljstage" aria-hidden="true"><div class="ljfloor"></div><div class="ljm" data-lj3d="hero"></div></div>
     <div class="inner">
       <div class="ljt">
         <div><p class="hk" data-r>${v.kicker}</p><h1 data-r="words">${c.title}</h1></div>
@@ -2216,7 +2228,7 @@ function renderLJ(c){
   </div>`;
 }
 function startLJ(root){
-  hydrateSpin(root);
+  hydrate3d(root);
   const v = root.querySelector('#ljvid');
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (v) (() => {
@@ -2445,10 +2457,10 @@ function route(){
   if (LOCKED.has((location.hash||'').slice(1))) history.replaceState(null, '', location.pathname + location.search + '#cases');
   const h1 = (location.hash||'').slice(1), swap = CASES[h1] ? current !== h1 : current !== 'home';
   if (!firstRoute && swap && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const de = document.documentElement, tn = h1 === 'travel-notice' && current === 'home';
-    if (tn) de.classList.add('vt-tn');
+    const de = document.documentElement, tn = h1 === 'travel-notice' && current === 'home', lj = h1 === 'laranjinha' && current === 'home';
+    if (tn) de.classList.add('vt-tn'); if (lj) de.classList.add('vt-lj');
     const t = document.startViewTransition(() => route2());
-    t.finished.finally(() => de.classList.remove('vt-tn')); return;
+    t.finished.finally(() => de.classList.remove('vt-tn','vt-lj')); return;
   }
   route2();
 }
