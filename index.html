@@ -1574,6 +1574,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljlive{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:500 14px/1 "Geist",sans-serif;text-decoration:none;transition:background .3s,border-color .3s,color .3s}
 .lj .ljlive i{font-style:normal;color:var(--accent);transition:transform .3s var(--ease)}
 .lj .ljlive:hover{background:#fff;color:#111;border-color:#fff}.lj .ljlive:hover i{transform:translate(2px,-2px)}
+.lj .ljdh{margin-top:clamp(96px,12vw,160px)}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -2227,12 +2228,13 @@ function renderLJ(c){
   </div></div></section>
 
   <section class="sec" data-sec="so"><div class="inner">
-    ${head('Solution', v.decTitle)}
+    ${head('Solution', tj('Before and after.','Antes e depois.'))}
     <div class="ljba2" data-r>
       <div class="seg" role="tablist" aria-label="${tj('Before and after','Antes e depois')}"><button type="button" role="tab" aria-selected="true" data-v="d">Desktop</button><button type="button" role="tab" aria-selected="false" data-v="m">Mobile</button><i aria-hidden="true"></i></div>
       <div class="vw on" data-v="d"><div class="pr"><figure class="pf"><figcaption class="fcap">Before</figcaption>${brw('assets/lj/before-desk-full.jpg', tj('The old Laranjinha step on desktop','A etapa antiga da Laranjinha no desktop'), 'scroll')}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf"><figcaption class="fcap">After</figcaption>${brw('assets/lj/after-desk.jpg', tj('The new Laranjinha page','A nova página da Laranjinha'), 'scroll')}</figure></div></div>
       <div class="vw" data-v="m"><div class="ljmb"><figure class="pf"><figcaption class="fcap">Before</figcaption>${mob('assets/lj/before-mob.jpg')}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf"><figcaption class="fcap">After</figcaption>${mob('assets/lj/after-mob.jpg')}</figure></div></div>
     </div>
+    <div class="ljdh">${head(tj('Decisions','Decisões'), v.decTitle)}</div>
     <div class="dec">${v.decisions.map((d,i)=>`<div class="dc"><div class="dt" data-r><span class="no">DECISION 0${i+1}</span><h3>${d[0]}</h3><p>${d[1]}</p><span class="tag">${d[2]}</span></div>
       <div class="dv lj-dv" data-r style="--d:.1s"><figure class="pf dvw"><figcaption class="fcap">${d[4]}</figcaption>${d[5]?(([x,y,w,h,H]) => { const sh = 0; return `<div class="ph real ljph" style="--sbg:#f1f2f4"><div class="sc"><img src="${d[3]}" alt="" loading="lazy" style="animation:none;transform:translateY(-${(sh/H*100).toFixed(3)}%)"></div><div class="ljco" aria-hidden="true" style="top:calc(13.55cqw + ${((y+h/2-sh)/720*94.67).toFixed(2)}cqw)"><div class="ci" style="aspect-ratio:${w}/${h};background-image:url(${d[3]});background-size:${(720/w*100).toFixed(2)}% auto;background-position:${(x/(720-w)*100).toFixed(2)}% ${(y/(H-h)*100).toFixed(2)}%"></div></div></div>`; })(d[6]):brw(d[3],'')}</figure></div></div>`).join('')}</div>
     <div class="ljres lt">${v.results.map((r,i)=>`<div class="k" data-r style="--d:${i*.12}s"><p class="kk">${tj('Result','Resultado')}</p><p class="vl">${countify(r[0])}</p><p class="lb">${r[1]}</p><p class="ds">${r[2]}</p></div>`).join('')}</div>
