@@ -1437,6 +1437,10 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljv .fs{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .lj .ljv:fullscreen{transform:none;clip-path:none}
 .lj .ljv:fullscreen figcaption{bottom:0}
+.lj .ljsc{padding-top:0}
+.lj .ljint .sec-t{color:#fff}
+.lj .ljint .sec-k{color:var(--accent)}
+.lj .ljint .sec-head{margin:0}
 /* v60 extra scope */
 .lj .ljmf .pair figure .fcap{text-align:center!important}
 .lj .ljres.lt{grid-template-columns:minmax(0,1fr);margin-top:clamp(72px,8vw,120px);text-align:center}
@@ -2020,7 +2024,7 @@ const LJ = {
               [tj('Laranjinha + Link, or just the Link.','Laranjinha + Link, ou só o Link.'), tj('Two tabs answer the question customers kept asking: can I take only the payment link? The summary and the illustration update for each choice.','Duas abas respondem a pergunta que os clientes sempre faziam: posso contratar só o link de pagamento? O resumo e a ilustração mudam a cada escolha.'), tj('Clearer choice','Escolha mais clara'), 'assets/lj/after-link.jpg', tj('After · Just the Link','Depois · Apenas Link')],
               [tj('A summary people can read.','Um resumo que dá para ler.'), tj('Payment methods grouped in one clear card, with a confirmation of what’s included and what happens next. The same pattern on mobile.','Formas de pagamento agrupadas num card claro, com a confirmação do que está incluso e do que vem depois. O mesmo padrão no mobile.'), tj('Easier to read','Leitura mais fácil'), 'assets/lj/after-mob.jpg', tj('After · mobile','Depois · mobile'), 1]],
   scK: tj('Extra scope','Escopo extra'),
-  scT: tj('A bonus we didn’t plan for.','Um bônus que não estava no plano.'),
+  scT: tj('From the Laranjinha step to the first folds.','Da etapa da Laranjinha às primeiras dobras.'),
   scLead: tj('The goal of the project was the Laranjinha facelift, and nothing more. But the new Laranjinha MFE got <b>very positive approval from leadership</b>, and that earned us extra scope: refreshing the <b>first fold of other products’ landing pages</b> with the same pattern, now with a <b>bigger sponsor</b>. It wasn’t planned, and it isn’t counted as a result of the facelift.','O objetivo do projeto era o facelift da Laranjinha, e só. Mas o novo MFE da Laranjinha teve <b>uma aprovação super positiva da diretoria</b>, e isso nos rendeu um escopo extra: atualizar a <b>primeira dobra das landing pages de outros produtos</b> com o mesmo padrão, agora com um <b>sponsor maior</b>. Não estava planejado, e não entra como resultado do facelift.'),
   plan: [[tj('Planned','Planejado'), tj('The Laranjinha step facelift.','O facelift da etapa da Laranjinha.')],
          [tj('Gained along the way','Ganho no caminho'), tj('The first folds of the landing pages: account opening, business cards, Laranjinha and Pronampe.','As primeiras dobras das landing pages: abertura de conta, cartões, Laranjinha e Pronampe.')]],
@@ -2108,7 +2112,7 @@ function renderLJ(c){
     <div class="ljres lt">${v.results.map((r,i)=>`<div class="k" data-r style="--d:${i*.12}s"><p class="kk">${tj('Result','Resultado')}</p><p class="vl">${countify(r[0])}</p><p class="lb">${r[1]}</p><p class="ds">${r[2]}</p></div>`).join('')}</div>
   </div></section>
 
-  <section class="sec ljsc" data-sec="sc"><div class="inner">
+  <section class="sec ljsc" data-sec="sc"><div class="sec-intro ljint"><div class="sec-head center"><div><p class="sec-k" data-r>${v.scK}</p><h2 class="sec-t" data-r="words" style="--d:.08s">${tj('The bonus nobody planned.','O bônus que ninguém planejou.')}</h2></div></div></div><div class="inner">
     ${head(v.scK, v.scT)}
     <p class="lead2" data-r>${v.scLead}</p>
     <div class="ljplan">${v.plan.map((p,i)=>`<div class="pl${i?' g':''}" data-r style="--d:${i*.1}s"><span class="k">${p[0]}</span><p>${p[1]}</p></div>`).join('')}</div>
@@ -2167,6 +2171,11 @@ function startLJ(root){
     if (qs !== q) raf = requestAnimationFrame(frame); };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kick); kick();
+  /* extra-scope statement: same full-screen intro as the home headings, drifts up as it leaves */
+  const it = root.querySelector('.ljint');
+  if (it && !rm) { const up = () => { if (!document.body.contains(it)) { removeEventListener('scroll', up); return; } const vh = innerHeight, r = it.getBoundingClientRect(), c = (r.top + r.height/2 - vh/2) / vh, out = Math.max(0, -c), inn = Math.max(0, c);
+      it.style.setProperty('--io', Math.max(0, 1 - out * 1.6).toFixed(3)); it.style.setProperty('--iy', (-out * 120 + inn * 40).toFixed(1)); it.style.setProperty('--is', (1 - out * .06).toFixed(3)); };
+    addEventListener('scroll', up, {passive:true}); up(); }
   /* real full screen on demand (landscape on phones that allow it) */
   f.querySelector('.fs').addEventListener('click', e => { e.stopPropagation(); user = true;
     if (document.fullscreenElement) { document.exitFullscreen(); return; }
