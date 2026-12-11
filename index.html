@@ -1186,7 +1186,9 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .cases .vis .tcov{position:absolute;inset:0;background:#f3f3f3;display:flex;align-items:flex-end;justify-content:center}
 .tcov .pwin{--pw:min(360px,52%);transition:transform 1s var(--ease)}
 .tcov .ph{position:relative!important;left:auto!important;top:auto!important;transform:none!important;cursor:inherit!important;z-index:auto!important;transition:none!important;aspect-ratio:9/16.2!important;height:auto!important;background:#fff!important;overflow:visible!important}
-.sp-media:hover .vis.cur .tcov .pwin{transform:translateY(-10px)}
+/* hover lifts the phone by growing its window upward, so the bottom stays flush with the frame */
+.tcov .pwin{transition:height 1s var(--ease)}
+.sp-media:hover .vis.cur .tcov .pwin{transform:none;height:calc(var(--pw) * 1.36 + 14px)}
 /* page transition into the case */
 ::view-transition-group(tn-cover),::view-transition-group(tn-phone){animation-duration:.85s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
@@ -1566,6 +1568,8 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 ::view-transition-old(lj-mach),::view-transition-new(lj-mach){height:100%;object-fit:contain}
 .mpc .im .bg.tcov{background:#f3f3f3;display:flex;align-items:flex-end;justify-content:center}
 .mpc .im .bg.soonv span{font-size:clamp(28px,4vw,64px)}
+.sp-frame .vis.ljcov img.lcm{transition:top 1s var(--ease)!important}
+.sp-media:hover .vis.cur.ljcov img.lcm{top:calc(12cqh - 14px)!important}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
