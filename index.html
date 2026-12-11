@@ -1258,7 +1258,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljbv img{display:block;width:100%}
 .lj .ljb.scroll .ljbv{height:min(520px,60vw)}
 .lj .ljb.scroll .ljbv img{position:absolute;left:0;top:0;animation:ljscroll 16s ease-in-out infinite alternate}
-@keyframes ljscroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + min(520px,60vw)))}}
+@keyframes ljscroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--sy,0px))}}
 .lj .ljwas{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .lj .ljwas .pf{width:100%}
 /* goal bars */
@@ -1328,7 +1328,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljph{width:min(300px,70%)!important;aspect-ratio:9/19.5!important}
 .lj .ljph .sc{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .lj .ljph .sc img{position:absolute!important;left:0;top:0;width:100%!important;height:auto!important;animation:ljph 14s ease-in-out infinite alternate}
-@keyframes ljph{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(calc(-100% + 600px))}}
+@keyframes ljph{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(var(--sy,0px))}}
 /* scale */
 .lj .ljsc{background:#070707;color:#fff;position:relative;overflow:hidden}
 .lj .ljsc .sec-t{color:#fff}
@@ -1374,7 +1374,8 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 
 /* v59: pinned showcase that grows to full screen, devices, role */
 .lj .ljh{padding-bottom:40px}
-.lj .ljpin{position:relative;height:250vh;background:#070707}
+.lj .ljpin{position:relative;background:#070707}
+.lj .ljpin .ljsp{height:150vh}
 .lj .ljpin .stk{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 .lj .ljpin .ljv{--q:0;width:calc(min(1200px,100vw - 2*var(--px)) + (100vw - min(1200px,100vw - 2*var(--px))) * var(--q));height:calc(min(1200px,100vw - 2*var(--px)) * 9 / 16 + (100vh - min(1200px,100vw - 2*var(--px)) * 9 / 16) * var(--q));aspect-ratio:auto;border-radius:calc(24px * (1 - var(--q)));margin:0}
 .lj .ljpin .ljv video{object-fit:cover}
@@ -1407,10 +1408,9 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljmb .ljph{width:100%!important}
 .lj .ljmb .ar{font-size:34px;color:var(--accent)}
 @media (max-width:900px){
-  .lj .ljpin{height:auto;padding:0 var(--px) 56px}
-  .lj .ljpin .stk{position:static;height:auto;display:block}
-  .lj .ljpin .ljv{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px}
-  .lj .ljhint{display:none}
+  .lj .ljpin .ljsp{height:90svh}
+  .lj .ljpin .ljv{height:calc((100vw - 2*var(--px)) * 9 / 16 + (100svh - (100vw - 2*var(--px)) * 9 / 16) * var(--q));border-radius:calc(16px * (1 - var(--q)))}
+  .lj .ljpin .ljv video{object-fit:contain;background:#000}
   .lj .ljv .snd span{display:none}.lj .ljv .snd{padding:0 11px}
   .lj .ljwas{grid-template-columns:minmax(0,1fr)}
   .lj .ljdev .dw{padding-right:18%}.lj .ljdev .mw{width:34%;min-width:0;bottom:-24px}
@@ -1419,6 +1419,20 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 }
 
 .lj .ba .b.sm .bv .o{font-size:20px;white-space:nowrap}.lj .ba .b.sm .bv .n{white-space:nowrap}
+
+/* v61: screen safe area under the island, no black gaps */
+.lj .ljph .sc{background:var(--sbg,#fff)}
+.lj .ljph .sc img{top:13cqw!important}
+
+/* v61: video is its own section, with an entrance */
+.lj .ljh{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;box-sizing:border-box}
+.lj .ljh .inner{width:100%}
+.lj .ljpin{border-top:1px solid rgba(255,255,255,.06)}
+.lj .ljvh{text-align:center;color:#fff;padding:clamp(96px,12vw,160px) var(--px) 0}
+.lj .ljvh .k{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.lj .ljvh h2{margin:0;font-family:"Geist",sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+.lj .ljpin .stk{perspective:1600px}
+.lj .ljpin .ljv{--e:0;transform:translateY(calc((1 - var(--e)) * 22vh)) rotateX(calc((1 - var(--e)) * 26deg)) scale(calc(.7 + .3 * var(--e)));opacity:calc(.15 + .85 * var(--e));transform-origin:50% 100%;will-change:transform}
 /* v60 extra scope */
 .lj .ljmf .pair figure .fcap{text-align:center!important}
 .lj .ljres.lt{grid-template-columns:minmax(0,1fr);margin-top:clamp(72px,8vw,120px);text-align:center}
@@ -1989,7 +2003,7 @@ const LJ = {
   rsHead: tj('Low conversion had two dimensions, and one condition.','A baixa conversão tinha duas dimensões, e uma condição.'),
   procTitle: tj('From questions to one simple page.','Das perguntas a uma página simples.'),
   phases: [[tj('Discovery','Discovery'), tj('Questions · Stakeholders','Perguntas · Stakeholders'), tj('Mapped what we didn’t know about the customer, the business and the market, together with product and business teams.','Mapeei o que não sabíamos sobre cliente, negócio e mercado, junto com os times de produto e negócio.'), [tj('Open questions','Perguntas abertas'), tj('Team alignment','Alinhamento do time')]],
-            [tj('Customer','Cliente'), tj('Needs · Doubts','Necessidades · Dúvidas'), tj('Listed what a business owner needs to know before signing: why Laranjinha, how much it costs, what Itaú adds and if the Link alone is enough.','Listei o que o empreendedor precisa saber antes de contratar: por que a Laranjinha, quanto custa, o que o Itaú agrega e se só o Link basta.'), [tj('Key questions','Perguntas-chave'), tj('Decision criteria','Critérios de decisão')]],
+            [tj('Customer','Cliente'), tj('Needs · Doubts','Necessidades · Dúvidas'), tj('Listed what a business owner needs to know before signing: why Laranjinha, what’s included, what Itaú adds and if the Link alone is enough.','Listei o que o empreendedor precisa saber antes de contratar: por que a Laranjinha, o que está incluso, o que o Itaú agrega e se só o Link basta.'), [tj('Key questions','Perguntas-chave'), tj('Decision criteria','Critérios de decisão')]],
             [tj('Market','Mercado'), tj('Benchmark','Benchmark'), tj('Looked at how card machines are usually presented to small businesses, to learn patterns people already know.','Olhei como maquininhas costumam ser apresentadas para pequenos negócios, para aprender padrões que as pessoas já conhecem.'), [tj('Benchmark','Benchmark'), tj('Patterns to follow','Padrões a seguir')]],
             [tj('Strategy','Estratégia'), tj('Offer · Experience','Oferta · Experiência'), tj('Separated what the offer needed from what the experience could solve, and set the role of the design.','Separei o que dependia da oferta do que a experiência podia resolver, e defini o papel do design.'), [tj('2 dimensions','2 dimensões'), tj('4 design goals','4 objetivos de design')]],
             [tj('Design','Design'), tj('One page · Prototypes','One page · Protótipos'), tj('Designed the offer as one simple page, on desktop and mobile, and validated it with the business team.','Desenhei a oferta como uma página simples, no desktop e no mobile, e validei com o time de negócio.'), [tj('Desktop + mobile','Desktop + mobile'), tj('Prototypes','Protótipos')]]],
@@ -2034,7 +2048,7 @@ function renderLJ(c){
   const idx = [['ov','Overview'],['pb','Problem'],['pr','Process'],['so','Solution'],['sc','Extra scope'],['le','Learnings']];
   const brw = (src, alt, cls='') => `<div class="ljb ${cls}"><div class="ljbar"><i></i><i></i><i></i><b>itau.com.br</b></div><div class="ljbv"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
   const s = ljSrc(), sm = innerWidth < 900 ? '-720' : '';
-  const mob = (src, alt='') => `<div class="ph real ljph"><div class="sc"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
+  const mob = (src, alt='') => `<div class="ph real ljph" style="--sbg:${/after-mob/.test(src)?'#f1f2f4':/mfeb-conta|mfea-laranjinha/.test(src)?'#081d4c':'#000c3c'}"><div class="sc"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
   const devs = (desk, m, cap, alt) => `<figure class="ljdev" data-r><figcaption class="fcap">${cap}</figcaption><div class="dw">${brw(desk, alt, 'scroll')}<div class="mw">${mob(m)}</div></div></figure>`;
   return `<div class="c2 lj">
   <nav class="cidx" aria-label="On this page">${idx.map(x=>`<a href="#${x[0]}" data-t="${x[0]}"><i></i><span>${x[1]}</span></a>`).join('')}</nav>
@@ -2048,13 +2062,13 @@ function renderLJ(c){
       <div class="hmeta" data-r style="--d:.4s">${v.meta.map(m=>`<div class="m${m[2]?' out':''}"><p class="ml">${m[0]}</p><p class="mv">${m[1]}</p></div>`).join('')}<p class="rt">${v.read}</p></div>
     </div>
   </header>
-  <section class="ljpin" aria-label="Showcase video"><div class="stk">
+  <section class="ljpin" aria-label="Showcase video"><div class="ljvh"><p class="k" data-r>${tj('Showcase','Showcase')}</p><h2 data-r style="--d:.1s">${tj('The case in 32 seconds.','O case em 32 segundos.')}</h2></div><div class="stk">
     <figure class="ljv">
       <video id="ljvid" muted playsinline loop preload="auto" poster="${s.replace('showcase','poster')}.jpg" src="${s}${sm}.mp4" aria-label="Showcase video of the Laranjinha case"></video>
       <div class="ljhint"><span>${tj('Scroll to play ↓','Role para assistir ↓')}</span></div>
       <figcaption><span class="lbl"><i></i>Showcase · 32s</span><button class="pp" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pl" d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button><i class="bar"><i></i></i><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="M23 9l-6 6M17 9l6 6"/></svg><span>${tj('Sound on','Ativar som')}</span></button></figcaption>
     </figure>
-  </div></section>
+  </div><div class="ljsp" aria-hidden="true"></div></section>
 
   <section class="sec" data-sec="ov"><div class="inner">
     ${head('Overview','In 30 seconds')}
@@ -2083,9 +2097,6 @@ function renderLJ(c){
   <section class="sec" data-sec="so"><div class="inner">
     ${head('Solution', v.decTitle)}
     ${devs('assets/lj/after-desk.jpg','assets/lj/after-mob.jpg', tj('After · the new Laranjinha step · desktop &amp; mobile','Depois · a nova etapa da Laranjinha · desktop e mobile'), tj('The new Laranjinha page','A nova página da Laranjinha'))}
-    <p class="q3h" data-r>${tj('Desktop · before and after','Desktop · antes e depois')}</p>
-    <figure class="ljcmp" data-r><div class="cw" style="--p:50%"><img class="a" src="assets/lj/after-desk.jpg" alt="${tj('The new Laranjinha page','A nova página da Laranjinha')}"><div class="bf"><img src="assets/lj/before-desk.jpg" alt="${tj('The old Laranjinha page','A página antiga da Laranjinha')}"></div>
-      <span class="tg l">Before</span><span class="tg r">After</span><div class="hd" role="slider" tabindex="0" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div><figcaption class="fcap">${v.cmpK}</figcaption></figure>
     <p class="q3h" data-r>${tj('Mobile · before and after','Mobile · antes e depois')}</p>
     <div class="ljmb"><figure class="pf" data-r><figcaption class="fcap">Before</figcaption>${mob('assets/lj/before-mob.jpg')}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf" data-r style="--d:.1s"><figcaption class="fcap">After</figcaption>${mob('assets/lj/after-mob.jpg')}</figure></div>
     <div class="dec">${v.decisions.map((d,i)=>`<div class="dc"><div class="dt" data-r><span class="no">DECISION 0${i+1}</span><h3>${d[0]}</h3><p>${d[1]}</p><span class="tag">${d[2]}</span></div>
@@ -2119,7 +2130,7 @@ function renderLJ(c){
 }
 function startLJ(root){
   const v = root.querySelector('#ljvid'); if (!v) return;
-  const f = v.closest('.ljv'), pin = root.querySelector('.ljpin'), btn = f.querySelector('.pp'), bar = f.querySelector('.bar i'), snd = f.querySelector('.snd');
+  const f = v.closest('.ljv'), pin = root.querySelector('.ljpin'), hh = root.querySelector('.ljvh'), btn = f.querySelector('.pp'), bar = f.querySelector('.bar i'), snd = f.querySelector('.snd');
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, mob = () => innerWidth <= 900;
   let user = false, full = false;
   const sync = () => { f.classList.toggle('paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); };
@@ -2131,16 +2142,22 @@ function startLJ(root){
   snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); snd.querySelector('span').textContent = v.muted ? L('Sound on','Ativar som') : L('Sound off','Desativar som'); if (v.paused) v.play().catch(()=>{}); });
   /* the video grows with the scroll and only plays once it fills the screen */
   const tick = () => { if (!document.body.contains(pin)) { removeEventListener('scroll', tick); removeEventListener('resize', tick); return; }
-    const r = pin.getBoundingClientRect(), vh = innerHeight;
-    let q = mob() ? 1 : Math.min(1, Math.max(0, -r.top / (vh * .7)));
-    if (rm && !mob()) q = 1;
-    f.style.setProperty('--q', q.toFixed(4));
+    const r = pin.getBoundingClientRect(), vh = innerHeight, top = r.top + (hh ? hh.offsetHeight : 0);
+    /* enter: the video rises and tilts into place as its section comes in; then it grows to fill the screen */
+    let en = Math.min(1, Math.max(0, 1 - top / (vh * .9)));
+    let q = Math.min(1, Math.max(0, -top / (vh * (mob() ? .45 : .7))));
+    if (rm) { q = 1; en = 1; }
+    f.style.setProperty('--q', q.toFixed(4)); f.style.setProperty('--e', (1 - Math.pow(1 - en, 3)).toFixed(4));
     const vis = r.bottom > vh * .35 && r.top < vh * .65;
-    const nowFull = mob() ? (r.top < vh * .6 && r.bottom > vh * .4) : (q >= .995 && r.bottom > vh * .5);
-    f.classList.toggle('full', nowFull && !mob());
+    const nowFull = q >= .995 && r.bottom > vh * .5;
+    f.classList.toggle('full', nowFull);
     if (nowFull && !full) { full = true; if (!user && !rm) { if (v.currentTime > 31 || v.currentTime < .2) v.currentTime = 0; v.play().catch(()=>{}); } }
     else if (!nowFull && full) { full = false; if (!user || !vis) v.pause(); if (!vis) user = false; } };
   addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+  /* scrolling screens stop exactly at the bottom of their image, so the frame never shows black */
+  const fit = () => root.querySelectorAll('.ljph .sc img, .ljb.scroll .ljbv img').forEach(im => { const bx = im.parentElement; if (bx.classList.contains('ljbv')) bx.style.height = ''; const d0 = im.offsetTop + im.offsetHeight - bx.clientHeight; if (d0 < 0 && bx.classList.contains('ljbv')) bx.style.height = im.offsetHeight + 'px'; im.style.setProperty('--sy', -Math.max(0, d0) + 'px'); });
+  root.querySelectorAll('.ljph .sc img, .ljb.scroll .ljbv img').forEach(im => { im.loading = 'eager'; if (!im.complete) im.addEventListener('load', fit); });
+  fit(); addEventListener('resize', fit);
   // before / after compare
   const cw = root.querySelector('.ljcmp .cw');
   if (cw) { const hd = cw.querySelector('.hd'); let dn = false;
