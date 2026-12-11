@@ -1377,8 +1377,6 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljpin{position:relative;background:#070707}
 .lj .ljpin .ljsp{height:150vh}
 .lj .ljpin .stk{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-.lj .ljpin .ljv{--q:0;width:calc(min(1200px,100vw - 2*var(--px)) + (100vw - min(1200px,100vw - 2*var(--px))) * var(--q));height:calc(min(1200px,100vw - 2*var(--px)) * 9 / 16 + (100vh - min(1200px,100vw - 2*var(--px)) * 9 / 16) * var(--q));aspect-ratio:auto;border-radius:calc(24px * (1 - var(--q)));margin:0}
-.lj .ljpin .ljv video{object-fit:cover}
 .lj .ljhint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,calc(.45 * (1 - var(--q))));opacity:calc(1 - var(--q) * 1.4);transition:opacity .3s}
 .lj .ljhint span{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:12px 18px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
 .lj .ljv.full .ljhint{opacity:0}
@@ -1409,8 +1407,6 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljmb .ar{font-size:34px;color:var(--accent)}
 @media (max-width:900px){
   .lj .ljpin .ljsp{height:90svh}
-  .lj .ljpin .ljv{height:calc((100vw - 2*var(--px)) * 9 / 16 + (100svh - (100vw - 2*var(--px)) * 9 / 16) * var(--q));border-radius:calc(16px * (1 - var(--q)))}
-  .lj .ljpin .ljv video{object-fit:contain;background:#000}
   .lj .ljv .snd span{display:none}.lj .ljv .snd{padding:0 11px}
   .lj .ljwas{grid-template-columns:minmax(0,1fr)}
   .lj .ljdev .dw{padding-right:18%}.lj .ljdev .mw{width:34%;min-width:0;bottom:-24px}
@@ -1431,8 +1427,16 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .lj .ljvh{text-align:center;color:#fff;padding:clamp(96px,12vw,160px) var(--px) 0}
 .lj .ljvh .k{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 .lj .ljvh h2{margin:0;font-family:"Geist",sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
-.lj .ljpin .stk{perspective:1600px}
-.lj .ljpin .ljv{--e:0;transform:translateY(calc((1 - var(--e)) * 22vh)) rotateX(calc((1 - var(--e)) * 26deg)) scale(calc(.7 + .3 * var(--e)));opacity:calc(.15 + .85 * var(--e));transform-origin:50% 100%;will-change:transform}
+.lj .ljpin .stk{perspective:1400px}
+.lj .ljve{position:absolute;inset:0;display:grid;place-items:center;transform:translateY(30vh) rotateX(28deg) scale(.8);opacity:0;transform-origin:50% 0%;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity .8s ease}
+.lj .ljve.in{transform:none;opacity:1}
+.lj .ljpin .ljv{width:100vw;height:100vh;height:100svh;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;transform:scale(var(--s,1));clip-path:inset(var(--cy,0px) 0 var(--cy,0px) 0 round var(--cr,0px));will-change:transform,clip-path}
+.lj .ljpin .ljv video{object-fit:contain;background:#000}
+.lj .ljpin .ljv figcaption{bottom:var(--cy,0px)}
+.lj .ljpin .stk::before{content:'';position:absolute;left:50%;top:50%;width:70vw;height:40vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(254,100,32,.28),transparent);opacity:calc(1 - var(--qq,0));pointer-events:none}
+.lj .ljv .fs{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.lj .ljv:fullscreen{transform:none;clip-path:none}
+.lj .ljv:fullscreen figcaption{bottom:0}
 /* v60 extra scope */
 .lj .ljmf .pair figure .fcap{text-align:center!important}
 .lj .ljres.lt{grid-template-columns:minmax(0,1fr);margin-top:clamp(72px,8vw,120px);text-align:center}
@@ -2062,13 +2066,13 @@ function renderLJ(c){
       <div class="hmeta" data-r style="--d:.4s">${v.meta.map(m=>`<div class="m${m[2]?' out':''}"><p class="ml">${m[0]}</p><p class="mv">${m[1]}</p></div>`).join('')}<p class="rt">${v.read}</p></div>
     </div>
   </header>
-  <section class="ljpin" aria-label="Showcase video"><div class="ljvh"><p class="k" data-r>${tj('Showcase','Showcase')}</p><h2 data-r style="--d:.1s">${tj('The case in 32 seconds.','O case em 32 segundos.')}</h2></div><div class="stk">
+  <section class="ljpin" aria-label="Showcase video"><div class="ljvh"><p class="k" data-r>${tj('Showcase','Showcase')}</p><h2 data-r style="--d:.1s">${tj('The case in 32 seconds.','O case em 32 segundos.')}</h2></div><div class="stk"><div class="ljve">
     <figure class="ljv">
       <video id="ljvid" muted playsinline loop preload="auto" poster="${s.replace('showcase','poster')}.jpg" src="${s}${sm}.mp4" aria-label="Showcase video of the Laranjinha case"></video>
       <div class="ljhint"><span>${tj('Scroll to play ↓','Role para assistir ↓')}</span></div>
-      <figcaption><span class="lbl"><i></i>Showcase · 32s</span><button class="pp" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pl" d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button><i class="bar"><i></i></i><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="M23 9l-6 6M17 9l6 6"/></svg><span>${tj('Sound on','Ativar som')}</span></button></figcaption>
+      <figcaption><span class="lbl"><i></i>Showcase · 32s</span><button class="pp" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pl" d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button><i class="bar"><i></i></i><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="M23 9l-6 6M17 9l6 6"/></svg><span>${tj('Sound on','Ativar som')}</span></button><button class="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figcaption>
     </figure>
-  </div><div class="ljsp" aria-hidden="true"></div></section>
+  </div></div><div class="ljsp" aria-hidden="true"></div></section>
 
   <section class="sec" data-sec="ov"><div class="inner">
     ${head('Overview','In 30 seconds')}
@@ -2139,21 +2143,37 @@ function startLJ(root){
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
   v.addEventListener('timeupdate', () => { bar.style.width = (v.currentTime / (v.duration||32) * 100) + '%'; });
   f.querySelector('.bar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); v.currentTime = (e.clientX - r.left) / r.width * (v.duration||32); });
-  snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); snd.querySelector('span').textContent = v.muted ? L('Sound on','Ativar som') : L('Sound off','Desativar som'); if (v.paused) v.play().catch(()=>{}); });
-  /* the video grows with the scroll and only plays once it fills the screen */
-  const tick = () => { if (!document.body.contains(pin)) { removeEventListener('scroll', tick); removeEventListener('resize', tick); return; }
-    const r = pin.getBoundingClientRect(), vh = innerHeight, top = r.top + (hh ? hh.offsetHeight : 0);
-    /* enter: the video rises and tilts into place as its section comes in; then it grows to fill the screen */
-    let en = Math.min(1, Math.max(0, 1 - top / (vh * .9)));
-    let q = Math.min(1, Math.max(0, -top / (vh * (mob() ? .45 : .7))));
-    if (rm) { q = 1; en = 1; }
-    f.style.setProperty('--q', q.toFixed(4)); f.style.setProperty('--e', (1 - Math.pow(1 - en, 3)).toFixed(4));
-    const vis = r.bottom > vh * .35 && r.top < vh * .65;
-    const nowFull = q >= .995 && r.bottom > vh * .5;
+  snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); snd.querySelector('span').textContent = v.muted ? L('Sound on','Ativar som') : L('Sound off','Desativar som'); if (v.paused && full) v.play().catch(()=>{}); });
+  /* the card rises in (time based), then grows with the scroll (smoothed, transform + clip only) and plays only once it fills the screen */
+  const ve = root.querySelector('.ljve'); let qs = rm ? 1 : 0, raf = 0;
+  const geo = () => { const vw = innerWidth, vh = innerHeight, px = mob() ? 20 : 48, cw = Math.min(1200, vw - 2*px);
+    return { vw, vh, s0: cw / vw, cy0: Math.max(0, (vh - vw*9/16) / 2), r0: mob() ? 16 : 24 }; };
+  const target = () => { const r = pin.getBoundingClientRect(), vh = innerHeight, top = r.top + (hh ? hh.offsetHeight : 0);
+    if (top < vh * .8) ve.classList.add('in'); else if (top > vh * 1.05) ve.classList.remove('in');
+    return { r, q: rm ? 1 : Math.min(1, Math.max(0, -top / (vh * (mob() ? .5 : .65)))) }; };
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  const frame = () => { raf = 0; if (!document.body.contains(pin)) { removeEventListener('scroll', kick); removeEventListener('resize', kick); return; }
+    const { r, q } = target(), g = geo();
+    qs += (q - qs) * .14; if (Math.abs(q - qs) < .0008) qs = q;
+    const e = ease(qs), sc = g.s0 + (1 - g.s0) * e;
+    f.style.setProperty('--s', sc.toFixed(4)); f.style.setProperty('--cy', (g.cy0 * (1 - e)).toFixed(1) + 'px'); f.style.setProperty('--cr', (g.r0 / sc * (1 - e)).toFixed(1) + 'px');
+    pin.style.setProperty('--qq', e.toFixed(3)); f.style.setProperty('--q', e.toFixed(3));
+    const vis = r.bottom > innerHeight * .35 && r.top < innerHeight * .65;
+    const nowFull = qs >= .995 && r.bottom > innerHeight * .5;
     f.classList.toggle('full', nowFull);
     if (nowFull && !full) { full = true; if (!user && !rm) { if (v.currentTime > 31 || v.currentTime < .2) v.currentTime = 0; v.play().catch(()=>{}); } }
-    else if (!nowFull && full) { full = false; if (!user || !vis) v.pause(); if (!vis) user = false; } };
-  addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+    else if (full && (qs < .97 || !vis)) { full = false; if (!document.fullscreenElement) v.pause(); user = false; }
+    else if (!full && !v.paused && !user && !document.fullscreenElement) v.pause();
+    if (qs !== q) raf = requestAnimationFrame(frame); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kick); kick();
+  /* real full screen on demand (landscape on phones that allow it) */
+  f.querySelector('.fs').addEventListener('click', e => { e.stopPropagation(); user = true;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (f.requestFullscreen) f.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(()=>{}); } catch(_){} }).catch(()=>{});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    v.play().catch(()=>{}); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { try { screen.orientation.unlock(); } catch(_){} kick(); } });
   /* scrolling screens stop exactly at the bottom of their image, so the frame never shows black */
   const fit = () => root.querySelectorAll('.ljph .sc img, .ljb.scroll .ljbv img').forEach(im => { const bx = im.parentElement; if (bx.classList.contains('ljbv')) bx.style.height = ''; const d0 = im.offsetTop + im.offsetHeight - bx.clientHeight; if (d0 < 0 && bx.classList.contains('ljbv')) bx.style.height = im.offsetHeight + 'px'; im.style.setProperty('--sy', -Math.max(0, d0) + 'px'); });
   root.querySelectorAll('.ljph .sc img, .ljb.scroll .ljbv img').forEach(im => { im.loading = 'eager'; if (!im.complete) im.addEventListener('load', fit); });
