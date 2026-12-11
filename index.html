@@ -1371,6 +1371,80 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 }
 @media (max-width:900px){.lj .fcap{white-space:normal;text-align:center;max-width:100%}}
 @media (prefers-reduced-motion:reduce){.lj .ljglow,.lj .ljb.scroll .ljbv img,.lj .ljph .sc img{animation:none}}
+
+/* v59: pinned showcase that grows to full screen, devices, role */
+.lj .ljh{padding-bottom:40px}
+.lj .ljpin{position:relative;height:250vh;background:#070707}
+.lj .ljpin .stk{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.lj .ljpin .ljv{--q:0;width:calc(min(1200px,100vw - 2*var(--px)) + (100vw - min(1200px,100vw - 2*var(--px))) * var(--q));height:calc(min(1200px,100vw - 2*var(--px)) * 9 / 16 + (100vh - min(1200px,100vw - 2*var(--px)) * 9 / 16) * var(--q));aspect-ratio:auto;border-radius:calc(24px * (1 - var(--q)));margin:0}
+.lj .ljpin .ljv video{object-fit:cover}
+.lj .ljhint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,calc(.45 * (1 - var(--q))));opacity:calc(1 - var(--q) * 1.4);transition:opacity .3s}
+.lj .ljhint span{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:12px 18px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.lj .ljv.full .ljhint{opacity:0}
+.lj .ljv.full figcaption{opacity:1}
+.lj .ljv .snd{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--accent);color:#fff;font:500 13px/1 "Geist",sans-serif;cursor:pointer;flex:none}
+.lj .ljv .snd .on{display:none}.lj .ljv .snd[aria-pressed="true"] .on{display:block}.lj .ljv .snd[aria-pressed="true"] .off{display:none}
+.lj .ljv .snd[aria-pressed="true"]{background:rgba(255,255,255,.16)}
+.lj .ljnote{text-align:center;margin:-32px auto 24px;font-size:13px;color:#999;font-style:italic}
+.lj .ljdev{margin:0 0 72px;display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.lj .ljdev .fcap{text-align:left}
+.lj .ljdev .dw{position:relative;padding-right:14%}
+.lj .ljdev .mw{position:absolute;right:0;bottom:-36px;width:24%;min-width:150px}
+.lj .ljdev .mw .ljph{width:100%!important}
+.lj .ljwas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-bottom:24px}
+.lj .ljwas .ljdev{margin:0}
+.lj .ljrole{margin-top:72px;background:var(--card);border-radius:24px;padding:40px}
+.lj .ljrole .k{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.lj .ljrole h3{font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;margin:0 0 28px}
+.lj .ljrole ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lj .ljrole li{background:#fff;border-radius:16px;padding:20px;font-size:15px;line-height:1.45;color:#555;opacity:0;transform:translateY(12px);transition:all .7s var(--ease) calc(.15s + var(--i)*.09s)}
+.lj .ljrole.in li{opacity:1;transform:none}
+.lj .ljrole li .no{display:block;font:500 11px/1 "Geist Mono",monospace;color:var(--accent);margin-bottom:14px}
+.lj .ljrole li b{display:block;color:#111;font-weight:600;font-size:18px;margin-bottom:4px}
+.lj .ljst{margin-top:24px}
+.lj .ljmb{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);margin:0 0 clamp(80px,9vw,140px)}
+.lj .ljmb .pf{width:min(300px,40vw)}
+.lj .ljmb .ljph{width:100%!important}
+.lj .ljmb .ar{font-size:34px;color:var(--accent)}
+@media (max-width:900px){
+  .lj .ljpin{height:auto;padding:0 var(--px) 56px}
+  .lj .ljpin .stk{position:static;height:auto;display:block}
+  .lj .ljpin .ljv{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px}
+  .lj .ljhint{display:none}
+  .lj .ljv .snd span{display:none}.lj .ljv .snd{padding:0 11px}
+  .lj .ljwas{grid-template-columns:minmax(0,1fr)}
+  .lj .ljdev .dw{padding-right:18%}.lj .ljdev .mw{width:34%;min-width:0;bottom:-24px}
+  .lj .ljrole{padding:26px}.lj .ljrole ol{grid-template-columns:minmax(0,1fr)}
+  .lj .ljmb{gap:14px}.lj .ljmb .ar{font-size:22px}
+}
+
+.lj .ba .b.sm .bv .o{font-size:20px;white-space:nowrap}.lj .ba .b.sm .bv .n{white-space:nowrap}
+/* v60 extra scope */
+.lj .ljmf .pair figure .fcap{text-align:center!important}
+.lj .ljres.lt{grid-template-columns:minmax(0,1fr);margin-top:clamp(72px,8vw,120px);text-align:center}
+.lj .ljres.lt .k{border-top:1px solid rgba(0,0,0,.1);padding-top:40px;max-width:640px;margin:0 auto}
+.lj .ljres.lt .kk{margin:0 0 14px;font:500 12px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lj .ljres.lt .vl{font-size:clamp(72px,9vw,132px)}
+.lj .ljres.lt .ds{color:#777}
+.lj .ljplan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:48px auto clamp(64px,7vw,104px)}
+.lj .ljplan .pl{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px 26px;background:rgba(255,255,255,.03)}
+.lj .ljplan .pl.g{border-style:dashed;border-color:rgba(254,100,32,.55)}
+.lj .ljplan .k{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.lj .ljplan .g .k{color:var(--accent)}
+.lj .ljplan p{margin:12px 0 0;font-size:17px;line-height:1.45;color:rgba(255,255,255,.88)}
+.lj .ljsc .q3h{color:rgba(255,255,255,.55)}
+.lj .ljmf .stage{aspect-ratio:auto;height:clamp(560px,52vw,700px);max-width:860px}
+.lj .ljmf .stage .pair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,64px);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+.lj .ljmf .stage .pair.on{opacity:1;transform:none;pointer-events:auto}
+.lj .ljmf .pair figure{margin:0;width:min(280px,38vw);position:relative;inset:auto;opacity:1;transform:none}
+.lj .ljmf .pair .ljph{width:100%!important}
+.lj .ljmf .pair .ljph .sc img{animation:none}
+.lj .ljmf .pair .fcap{color:rgba(255,255,255,.55);text-align:center;margin:0 0 12px}
+.lj .ljmf .pair .ar{font-size:30px;color:var(--accent)}
+.lj .ljmf .ljph.emp{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important;border:1px dashed rgba(255,255,255,.2)}
+.lj .ljmf .ljph.emp span{font-size:14px;color:rgba(255,255,255,.45);text-align:center;padding:0 16px}
+.lj .ljmf .pair .none .fcap{opacity:.5}
+@media (max-width:900px){.lj .ljplan{grid-template-columns:minmax(0,1fr)}.lj .ljmf .stage{height:clamp(400px,112vw,560px)}.lj .ljmf .pair{gap:12px}.lj .ljmf .pair figure{width:40vw}.lj .ljmf .pair .ar{font-size:20px}}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1423,7 +1497,7 @@ Product designer at @Itaú</span></h1>
       <a class="sp-media" data-r style="--d:.15s" id="spm" href="#travel-notice" aria-label="View case"><div class="sp-frame" id="spf"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div><div class="vis ljcov"><img src="assets/lj/cover.jpg" alt="" loading="lazy"></div><div class="vis soonv nw"><span>New case</span></div></div><span class="cnt" id="spc">01 / 03</span><span class="sp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
       <div class="sp-list" data-r style="--d:.3s">
         <article class="sp-it on" data-v="0" data-href="#travel-notice"><a class="thumb" href="#travel-notice" aria-label="View case"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div></a><p class="co ln"><span>Bradesco · 2025</span></p><h3 class="ln d1"><span>Facelift on the Travel notice feature</span></h3><p class="ds ln d2"><span>Reducing wrongful card blocks abroad with a simple, conversational flow.</span></p><div class="mt ln d3"><div class="mtr"><div><b>30x</b><span>Insurance sales</span></div><div><b>-50%</b><span>Complaints</span></div></div></div><div class="ln d4"><div><a class="go2" href="#travel-notice">View case ↗</a></div></div></article>
-        <article class="sp-it" data-v="1" data-href="#laranjinha"><a class="thumb" href="#laranjinha" aria-label="View case"><div class="vis ljcov"><img src="assets/lj/cover.jpg" alt="" loading="lazy"></div></a><p class="co ln"><span>Itaú · 2026</span></p><h3 class="ln d1"><span>Facelift on Laranjinha</span></h3><p class="ds ln d2"><span>Turning Itaú’s card machine into a clear offer inside business account opening.</span></p><div class="mt ln d3"><div class="mtr"><div><b>+60%</b><span>Credentialing</span></div><div><b>4</b><span>MFEs redesigned</span></div></div></div><div class="ln d4"><div><a class="go2" href="#laranjinha">View case ↗</a></div></div></article>
+        <article class="sp-it" data-v="1" data-href="#laranjinha"><a class="thumb" href="#laranjinha" aria-label="View case"><div class="vis ljcov"><img src="assets/lj/cover.jpg" alt="" loading="lazy"></div></a><p class="co ln"><span>Itaú · 2026</span></p><h3 class="ln d1"><span>Facelift on Laranjinha</span></h3><p class="ds ln d2"><span>Turning Itaú’s card machine into a clear offer inside business account opening.</span></p><div class="mt ln d3"><div class="mtr"><div><b>+60%</b><span>Credentialing</span></div></div></div><div class="ln d4"><div><a class="go2" href="#laranjinha">View case ↗</a></div></div></article>
         <article class="sp-it" data-v="2" data-href=""><a class="thumb" aria-label="Coming soon"><div class="vis soonv nw"><span>New case</span></div></a><p class="co ln"><span>New case</span></p><h3 class="ln d1"><span>Something new is coming</span></h3><p class="ds ln d2"><span>A new case will be published here soon.</span></p><div class="ln d4"><div><span class="soon">Coming soon</span></div></div></article>
       </div>
       <p class="sp-prog" aria-hidden="true">Scroll <b><i></i></b></p>
@@ -1895,64 +1969,53 @@ const LJ = {
   kicker: tj('Itaú Empresas · Laranjinha','Itaú Empresas · Laranjinha'),
   meta: [[tj('Role','Papel'), tj('Product Designer','Product Designer')], [tj('Timeline','Período'), '2026'], [tj('Platform','Plataforma'), tj('Web &amp; mobile · Account opening','Web e mobile · Abertura de conta')], [tj('Outcome','Resultado'), tj('+60% credentialing','+60% credenciamento'), 1]],
   read: tj('5 min read','5 min de leitura'),
-  tldr: [[tj('Problem','Problema'), tj('Laranjinha, Itaú’s card machine, is one of the strongest offers in business account opening. Yet credentialing sat at 2,700 against a goal of 9,000.','A Laranjinha, a maquininha do Itaú, é uma das ofertas mais fortes da abertura de conta PJ. Mesmo assim, o credenciamento estava em 2.700 para uma meta de 9.000.')],
-         [tj('What I did','O que eu fiz'), tj('Ran a discovery across customer, business and market, benchmarked 9 acquirers, and redesigned the Laranjinha step as one simple page on web and mobile.','Conduzi um discovery com visão cliente, negócio e mercado, fiz benchmark de 9 adquirentes e redesenhei a etapa da Laranjinha como uma página simples, na web e no mobile.')],
-         [tj('Impact','Impacto'), tj('+60% credentialing conversion. Leadership approved the direction, and it grew into the redesign of every first-step MFE.','+60% na conversão de credenciamento. A diretoria aprovou a direção, e ela virou o redesign de todos os MFEs de primeira etapa.')]],
+  tldr: [[tj('Problem','Problema'), tj('Laranjinha, Itaú’s card machine, is one of the strongest offers in business account opening. But the step hid its advantages in a long, fragmented page.','A Laranjinha, a maquininha do Itaú, é uma das ofertas mais fortes da abertura de conta PJ. Mas a etapa escondia os diferenciais numa página longa e fragmentada.')],
+         [tj('What I did','O que eu fiz'), tj('Mapped what customers needed to know before signing and redesigned the Laranjinha step as one simple page, on desktop and mobile.','Mapeei o que o cliente precisava saber antes de contratar e redesenhei a etapa da Laranjinha como uma página simples, no desktop e no mobile.')],
+         [tj('Impact','Impacto'), tj('+60% credentialing conversion. Leadership liked the direction so much that we also gained extra scope, which was never part of the plan: refreshing the first folds of other products’ landing pages.','+60% na conversão de credenciamento. A diretoria gostou tanto da direção que ganhamos um escopo extra, que não estava no plano: atualizar as primeiras dobras das landing pages de outros produtos.')]],
   ba: [[tj('Credentialing conversion','Conversão de credenciamento'), tj('before','antes'), '+60%', tj('Companies contracting Laranjinha','Empresas contratando a Laranjinha')],
-       [tj('First-step MFEs redesigned','MFEs de primeira etapa redesenhados'), '1', '4', tj('Laranjinha, account, Pronampe, cards','Laranjinha, conta, Pronampe, cartões')],
-       [tj('Sponsor','Sponsor'), tj('Squad','Squad'), tj('Leadership','Diretoria'), tj('A bigger sponsor for a wider scope','Um sponsor maior para um escopo maior')]],
+       [tj('Laranjinha step','Etapa da Laranjinha'), tj('Long scroll','Rolagem longa'), tj('One page','Uma página'), tj('The whole offer in one view, desktop and mobile','A oferta inteira numa tela, desktop e mobile'), 1],
+       [tj('Contract options','Opções de contratação'), tj('Hidden','Escondidas'), tj('2 tabs','2 abas'), tj('Laranjinha + Link, or just the Link','Laranjinha + Link, ou só o Link'), 1]],
   pTitle: tj('A strong offer, lost in a long page.','Uma oferta forte, perdida numa página longa.'),
-  pLead: tj('Laranjinha is one of the main reasons companies open an account with Itaú. But the step showed it as a long, fragmented page that never made the advantages clear. The goal from Aug 2025 to 2026 was <b>9,000 credentialings, and we were at 2,700</b>. The regular journey converted 2–3% of about 15,000 proposals.','A Laranjinha é um dos principais motivos para uma empresa abrir conta no Itaú. Mas a etapa mostrava a oferta numa página longa e fragmentada, que nunca deixava os diferenciais claros. A meta de ago/2025 a 2026 era de <b>9.000 credenciamentos, e estávamos em 2.700</b>. A jornada BAU convertia de 2% a 3% de cerca de 15 mil propostas.'),
+  pLead: tj('Laranjinha is one of the main reasons companies open an account with Itaú. But the step showed it as a long, fragmented page that never made the advantages clear. Results were below what the strategy expected, so we had to <b>reposition how we talked about Laranjinha</b>: not only a new interface, but a new way to present the offer.','A Laranjinha é um dos principais motivos para uma empresa abrir conta no Itaú. Mas a etapa mostrava a oferta numa página longa e fragmentada, que nunca deixava os diferenciais claros. Os resultados estavam abaixo do esperado pela estratégia, então precisamos <b>reposicionar a forma de falar da Laranjinha</b>: não só uma nova interface, mas um novo jeito de apresentar a oferta.'),
+  pNote: tj('Internal targets and figures are not shown, to respect confidentiality.','Metas e números internos não são exibidos, por confidencialidade.'),
   wasCap: tj('Before · the Laranjinha step','Antes · a etapa da Laranjinha'),
   wasTitle: tj('Everything on one screen, nothing clear.','Tudo numa tela, nada claro.'),
-  was: [[tj('Many variables at once.','Muitas variáveis ao mesmo tempo.'), tj('Revenue, payout time, fees, Pix, machines and delivery all competed for attention.','Faturamento, prazo de recebimento, taxas, Pix, maquininhas e entrega disputavam a atenção.')],
-        [tj('Hard to compare.','Difícil comparar.'), tj('Changing the monthly revenue didn’t show what changed in fees and rent.','Mudar o faturamento mensal não mostrava o que mudava nas taxas e no aluguel.')],
-        [tj('No reason to choose.','Sem motivo para escolher.'), tj('Low fees, rent-free machines and the Itaú integration were there, but never told as one story.','Taxas baixas, aluguel zero e a integração com o Itaú estavam lá, mas nunca contados como uma história.')]],
-  reasons: [[tj('Value proposition','Proposta de valor'), tj('Is the offer competitive? Debit at 0.97% is among the three lowest, credit at 2.99% is close to the leaders, and instalments at 3.40% are the weakest point.','A oferta é competitiva? O débito a 0,97% está entre as três menores taxas, o crédito a 2,99% está perto dos líderes e o parcelado a 3,40% é o ponto mais fraco.')],
+  was: [[tj('Many variables at once.','Muitas variáveis ao mesmo tempo.'), tj('Revenue, payout time, Pix, machines and delivery all competed for attention.','Faturamento, prazo de recebimento, Pix, maquininhas e entrega disputavam a atenção.')],
+        [tj('Hard to compare.','Difícil comparar.'), tj('Changing the monthly revenue didn’t show what changed in the offer.','Mudar o faturamento mensal não mostrava o que mudava na oferta.')],
+        [tj('No reason to choose.','Sem motivo para escolher.'), tj('What Laranjinha offers with Itaú was all there, but never told as one story.','Tudo o que a Laranjinha oferece com o Itaú estava lá, mas nunca contado como uma história.')]],
+  reasons: [[tj('Value proposition','Proposta de valor'), tj('Is the offer clear and relevant for each type of business?','A oferta é clara e relevante para cada tipo de negócio?')],
             [tj('Experience','Experiência'), tj('Does the customer understand the offer, compare the options and know which product to pick and what happens next?','O cliente entende a oferta, consegue comparar as opções e sabe qual produto contratar e o que vem depois?')],
-            [tj('Confidence','Confiança'), tj('Before signing, people need to know why Laranjinha, how much they’ll pay, what they gain from Itaú and if they can take just the payment link.','Antes de contratar, a pessoa precisa saber por que a Laranjinha, quanto vai pagar, o que ganha por estar no Itaú e se pode levar só o link de pagamento.')]],
+            [tj('Confidence','Confiança'), tj('Before signing, people need to know why Laranjinha, what’s included, what happens next and if they can take just the payment link.','Antes de contratar, a pessoa precisa saber por que a Laranjinha, o que está incluso, o que vem depois e se pode levar só o link de pagamento.')]],
   rsHead: tj('Low conversion had two dimensions, and one condition.','A baixa conversão tinha duas dimensões, e uma condição.'),
-  voc: [[tj('Business stakeholder','Stakeholder de negócio'), tj('We’re far below on credentialing: about 2k against a goal of 9k. If we don’t solve it, the product loses strength.','Estamos muito abaixo no credenciamento: cerca de 2 mil para uma meta de 9 mil. Se não resolvermos, o produto perde força.')],
-        [tj('Customer · Rede study','Cliente · estudo Rede'), tj('The contract is fine, it could be more visual. What I want to know is my fee, how long I have to stay and the rules.','O contrato é bem escrito, poderia ser mais visual. Eu quero saber quanto vai ser minha taxa, quanto tempo vou ter que ficar e as regras.')],
-        [tj('Customer view · Discovery','Visão cliente · Discovery'), tj('What am I contracting, how much will I pay and what’s the concrete advantage for my business?','O que estou contratando, quanto vou pagar e qual é a vantagem concreta para o meu negócio?')]],
-  procTitle: tj('Ask the right questions first.','Primeiro, as perguntas certas.'),
-  phases: [[tj('Discovery','Discovery'), tj('4 question boards','4 quadros de perguntas'), tj('Mapped what we didn’t know in four boards: current state, customer view, business view and market.','Mapeei o que não sabíamos em quatro quadros: cenário atual, visão cliente, visão negócio e mercado.'), [tj('Open questions','Perguntas abertas'), tj('Stakeholder talks','Conversas com stakeholders')]],
-            [tj('Data','Dados'), tj('Funnel · Origins','Funil · Origens'), tj('Rede landing pages convert about 50% on low volume, and the machine origin converts the least in the journey.','As LPs da Rede convertem cerca de 50% com volume baixo, e a origem maquininha é a que menos converte na jornada.'), [tj('Funnel by origin','Funil por origem'), tj('Desktop vs mobile','Desktop vs mobile')]],
-            [tj('Market','Mercado'), tj('Benchmark · Fees','Benchmark · Taxas'), tj('Compared Stone, Ton, InfinitePay, PagBank, Mercado Pago, Cielo, Getnet, Inter and SumUp, fee by fee.','Comparei Stone, Ton, InfinitePay, PagBank, Mercado Pago, Cielo, Getnet, Inter e SumUp, taxa por taxa.'), [tj('9 competitors','9 concorrentes'), tj('Fee table','Tabela de taxas')]],
-            [tj('Research','Pesquisa'), tj('Internal studies','Estudos internos'), tj('Revisited Rede studies: people choose by fee, Itaú and trust, and abandonment isn’t always UX friction.','Revisitei estudos da Rede: a escolha passa por taxa, Itaú e confiança, e o abandono nem sempre é fricção de experiência.'), [tj('5 key levers','5 alavancas'), tj('Hypothesis matrix','Matriz de hipóteses')]],
-            [tj('Design','Design'), tj('2 strategies · Prototypes','2 estratégias · Protótipos'), tj('Explored a progressive flow and a simplified one-page, then took the one-page to web and mobile.','Explorei um fluxo progressivo e uma one page simplificada, e levei a one page para web e mobile.'), [tj('Strategy A and B','Estratégias A e B'), tj('Web + mobile','Web + mobile')]]],
-  feesK: tj('Strengths and weaknesses','Fortalezas e fraquezas'),
-  feesT: tj('The fee opens the conversation. It doesn’t close it.','A taxa abre a conversa. Não fecha.'),
-  fees: [[tj('Debit','Débito'), 0.97, tj('Main strength, among the 3 lowest','Principal força, entre as 3 menores')], [tj('Credit','Crédito'), 2.99, tj('Close to the leaders, max 0.3 pp away','Perto dos líderes, no máximo 0,3 pp')], [tj('Instalments','Parcelado'), 3.40, tj('The least competitive point','O ponto menos competitivo')]],
-  levers: [tj('Fee','Taxa'), tj('Itaú','Itaú'), tj('Manager','Gerente'), tj('Trust','Confiança'), tj('Ease','Facilidade')],
-  leversK: tj('The 5 levers people choose by','As 5 alavancas da escolha'),
+  procTitle: tj('From questions to one simple page.','Das perguntas a uma página simples.'),
+  phases: [[tj('Discovery','Discovery'), tj('Questions · Stakeholders','Perguntas · Stakeholders'), tj('Mapped what we didn’t know about the customer, the business and the market, together with product and business teams.','Mapeei o que não sabíamos sobre cliente, negócio e mercado, junto com os times de produto e negócio.'), [tj('Open questions','Perguntas abertas'), tj('Team alignment','Alinhamento do time')]],
+            [tj('Customer','Cliente'), tj('Needs · Doubts','Necessidades · Dúvidas'), tj('Listed what a business owner needs to know before signing: why Laranjinha, how much it costs, what Itaú adds and if the Link alone is enough.','Listei o que o empreendedor precisa saber antes de contratar: por que a Laranjinha, quanto custa, o que o Itaú agrega e se só o Link basta.'), [tj('Key questions','Perguntas-chave'), tj('Decision criteria','Critérios de decisão')]],
+            [tj('Market','Mercado'), tj('Benchmark','Benchmark'), tj('Looked at how card machines are usually presented to small businesses, to learn patterns people already know.','Olhei como maquininhas costumam ser apresentadas para pequenos negócios, para aprender padrões que as pessoas já conhecem.'), [tj('Benchmark','Benchmark'), tj('Patterns to follow','Padrões a seguir')]],
+            [tj('Strategy','Estratégia'), tj('Offer · Experience','Oferta · Experiência'), tj('Separated what the offer needed from what the experience could solve, and set the role of the design.','Separei o que dependia da oferta do que a experiência podia resolver, e defini o papel do design.'), [tj('2 dimensions','2 dimensões'), tj('4 design goals','4 objetivos de design')]],
+            [tj('Design','Design'), tj('One page · Prototypes','One page · Protótipos'), tj('Designed the offer as one simple page, on desktop and mobile, and validated it with the business team.','Desenhei a oferta como uma página simples, no desktop e no mobile, e validei com o time de negócio.'), [tj('Desktop + mobile','Desktop + mobile'), tj('Prototypes','Protótipos')]]],
   roleK: tj('The role of the experience','O papel da experiência'),
   roleT: tj('Turn value into understanding.','Transformar valor em compreensão.'),
-  role: [[tj('Highlight','Evidenciar'), tj('the strongest advantages.','os diferenciais mais fortes.')], [tj('Guide','Orientar'), tj('the choice by need.','a escolha conforme a necessidade.')], [tj('Simplify','Simplificar'), tj('the fee comparison.','a comparação de taxas.')], [tj('Reduce','Reduzir'), tj('the effort to contract.','o esforço de contratação.')]],
-  stratK: tj('Two directions','Duas direções'),
-  strat: [['A', tj('Progressive flow','Fluxo progressivo'), tj('Ask the monthly sales goal first, then show the matching offer step by step.','Perguntar a meta de vendas primeiro e mostrar a oferta correspondente passo a passo.'), 'assets/lj/strat-a.jpg'],
-          ['B', tj('Simplified one page','One page simplificada'), tj('Show the whole offer on one page, with the revenue as a single control on top.','Mostrar a oferta inteira numa página, com o faturamento como um único controle no topo.'), 'assets/lj/strat-b.jpg', 1]],
-  chosen: tj('Chosen','Escolhida'),
-  decTitle: tj('One page that sells by itself.','Uma página que vende sozinha.'),
+  role: [[tj('Highlight','Evidenciar'), tj('the strongest advantages.','os diferenciais mais fortes.')], [tj('Guide','Orientar'), tj('the choice by need.','a escolha conforme a necessidade.')], [tj('Simplify','Simplificar'), tj('the reading of the offer.','a leitura da oferta.')], [tj('Reduce','Reduzir'), tj('the effort to contract.','o esforço de contratação.')]],
+  decTitle: 'Three design decisions.',
   cmpK: tj('Drag to compare','Arraste para comparar'),
   decisions: [[tj('One page, one decision.','Uma página, uma decisão.'), tj('The long scroll became a single page: the product on the left, a summary card on the right. Revenue, payout time and Pix open in a side sheet, so the page never grows.','A rolagem longa virou uma página: o produto à esquerda e um card de resumo à direita. Faturamento, prazo e Pix abrem numa lateral, então a página nunca cresce.'), tj('+60% credentialing','+60% credenciamento'), 'assets/lj/after-desk.jpg', tj('After · Laranjinha + Link','Depois · Laranjinha + Link')],
-              [tj('Laranjinha + Link, or just the Link.','Laranjinha + Link, ou só o Link.'), tj('Two tabs answer the question customers kept asking: can I take only the payment link? Fees and the illustration update for each choice.','Duas abas respondem a pergunta que os clientes sempre faziam: posso contratar só o link de pagamento? As taxas e a ilustração mudam a cada escolha.'), tj('Clearer choice','Escolha mais clara'), 'assets/lj/after-link.jpg', tj('After · Just the Link','Depois · Apenas Link')],
-              [tj('Fees people can read.','Taxas que dá para ler.'), tj('Debit, credit and 12x in one row, Pix QR Code with its free months, and a green confirmation for rent-free machines. The same pattern on mobile.','Débito, crédito e 12x numa linha, Pix QR Code com os meses grátis e uma confirmação verde para o aluguel zero. O mesmo padrão no mobile.'), tj('Simpler comparison','Comparação mais simples'), 'assets/lj/after-mob.jpg', tj('After · mobile','Depois · mobile'), 1]],
-  scK: tj('Beyond the scope','Além do escopo'),
-  scT: tj('From one step to every first step.','De uma etapa para todas as primeiras etapas.'),
-  scLead: tj('The brief was only the Laranjinha step. The redesign of the Laranjinha MFE got <b>very positive approval from leadership</b>, so we took the same pattern to the first-step MFEs of the other products. The work earned a <b>bigger sponsor</b> along the way.','O escopo era só a etapa da Laranjinha. O redesign do MFE da Laranjinha teve <b>uma aprovação super positiva da diretoria</b>, então levamos o mesmo padrão para os MFEs de primeira etapa dos outros produtos. No caminho, o trabalho ganhou um <b>sponsor maior</b>.'),
-  mfes: [[tj('Laranjinha','Laranjinha'), 'assets/lj/mfe-laranjinha.jpg', tj('Account + card machine, with an animated hero.','Conta + maquininha, com hero animado.')],
-         [tj('Account opening','Abertura de conta'), 'assets/lj/mfe-conta.jpg', tj('Emps or Empresas, one entry for every business.','Emps ou Empresas, uma entrada para cada negócio.')],
-         [tj('Pronampe','Pronampe'), 'assets/lj/mfe-pronampe.jpg', tj('Credit to invest in the business.','Crédito para investir no negócio.')],
-         [tj('Business cards','Cartões'), 'assets/lj/mfe-cartoes.jpg', tj('Itaú Empresas credit card.','Cartão de crédito Itaú Empresas.')]],
-  results: [['+60%', tj('Credentialing conversion','Conversão de credenciamento'), tj('More companies contracting Laranjinha after the facelift.','Mais empresas contratando a Laranjinha depois do facelift.')],
-            ['4', tj('First-step MFEs redesigned','MFEs de primeira etapa redesenhados'), tj('Laranjinha, account opening, Pronampe and cards.','Laranjinha, abertura de conta, Pronampe e cartões.')],
-            ['1', tj('Bigger sponsor','Sponsor maior'), tj('Leadership approved and widened the scope.','A diretoria aprovou e ampliou o escopo.')]],
+              [tj('Laranjinha + Link, or just the Link.','Laranjinha + Link, ou só o Link.'), tj('Two tabs answer the question customers kept asking: can I take only the payment link? The summary and the illustration update for each choice.','Duas abas respondem a pergunta que os clientes sempre faziam: posso contratar só o link de pagamento? O resumo e a ilustração mudam a cada escolha.'), tj('Clearer choice','Escolha mais clara'), 'assets/lj/after-link.jpg', tj('After · Just the Link','Depois · Apenas Link')],
+              [tj('A summary people can read.','Um resumo que dá para ler.'), tj('Payment methods grouped in one clear card, with a confirmation of what’s included and what happens next. The same pattern on mobile.','Formas de pagamento agrupadas num card claro, com a confirmação do que está incluso e do que vem depois. O mesmo padrão no mobile.'), tj('Easier to read','Leitura mais fácil'), 'assets/lj/after-mob.jpg', tj('After · mobile','Depois · mobile'), 1]],
+  scK: tj('Extra scope','Escopo extra'),
+  scT: tj('A bonus we didn’t plan for.','Um bônus que não estava no plano.'),
+  scLead: tj('The goal of the project was the Laranjinha facelift, and nothing more. But the new Laranjinha MFE got <b>very positive approval from leadership</b>, and that earned us extra scope: refreshing the <b>first fold of other products’ landing pages</b> with the same pattern, now with a <b>bigger sponsor</b>. It wasn’t planned, and it isn’t counted as a result of the facelift.','O objetivo do projeto era o facelift da Laranjinha, e só. Mas o novo MFE da Laranjinha teve <b>uma aprovação super positiva da diretoria</b>, e isso nos rendeu um escopo extra: atualizar a <b>primeira dobra das landing pages de outros produtos</b> com o mesmo padrão, agora com um <b>sponsor maior</b>. Não estava planejado, e não entra como resultado do facelift.'),
+  plan: [[tj('Planned','Planejado'), tj('The Laranjinha step facelift.','O facelift da etapa da Laranjinha.')],
+         [tj('Gained along the way','Ganho no caminho'), tj('The first folds of the landing pages: account opening, business cards, Laranjinha and Pronampe.','As primeiras dobras das landing pages: abertura de conta, cartões, Laranjinha e Pronampe.')]],
+  mfes: [[tj('Account opening','Abertura de conta'), 'assets/lj/mfeb-conta.jpg', 'assets/lj/mfea-conta.jpg'],
+         [tj('Business cards','Cartões'), 'assets/lj/mfeb-cartoes.jpg', 'assets/lj/mfea-cartoes.jpg'],
+         [tj('Laranjinha','Laranjinha'), 'assets/lj/mfeb-laranjinha.jpg', 'assets/lj/mfea-laranjinha.jpg'],
+         [tj('Pronampe','Pronampe'), '', 'assets/lj/mfea-pronampe.jpg']],
+  results: [['+60%', tj('Credentialing conversion','Conversão de credenciamento'), tj('More companies contracting Laranjinha after the facelift, the one goal of the project.','Mais empresas contratando a Laranjinha depois do facelift, o objetivo do projeto.')]],
   learnings: [tj('The experience can’t carry a weak offer alone. Splitting the problem into value proposition and experience showed what design could fix, and what it couldn’t.','A experiência não sustenta sozinha uma oferta fraca. Separar o problema em proposta de valor e experiência mostrou o que o design podia resolver, e o que não podia.'),
-              tj('Fees open the conversation, trust closes it. The Itaú integration and the manager matter as much as the rate.','A taxa abre a conversa, a confiança fecha. A integração com o Itaú e o gerente pesam tanto quanto o preço.'),
-              tj('A good pattern sells itself. Showing leadership one solid step is what opened the door to redesigning all the others.','Um bom padrão se vende sozinho. Mostrar uma etapa sólida para a diretoria foi o que abriu a porta para redesenhar todas as outras.')]
+              tj('Clarity builds trust. Knowing what’s included and what happens next matters as much as the offer itself.','Clareza gera confiança. Saber o que está incluso e o que vem depois pesa tanto quanto a própria oferta.'),
+              tj('A good pattern sells itself. One solid step, shown to leadership, opened the door to scope nobody had planned.','Um bom padrão se vende sozinho. Uma etapa sólida, mostrada para a diretoria, abriu a porta para um escopo que ninguém tinha planejado.')]
 };
-['Overview','Problem','Discovery','Solution','Scale','Learnings'].forEach((k,i) => tj(k, ['Visão geral','Problema','Discovery','Solução','Escala','Aprendizados'][i]));
+['Overview','Problem','Process','Solution','Extra scope','Learnings'].forEach((k,i) => tj(k, ['Visão geral','Problema','Processo','Solução','Escopo extra','Aprendizados'][i])); tj('No earlier version','Sem versão anterior');
 tj('Showcase · 32s','Showcase · 32s'); tj('Keep exploring','Continue explorando'); tj('More projects.','Mais projetos.'); tj('See all projects','Ver todos os projetos');
 tj('How it was','Como era'); tj('In their words','Nas palavras deles'); tj('Result','Resultado'); tj('What I learned.','O que eu aprendi.'); tj('Results','Resultados'); tj('The impact.','O impacto.');
 tj('Before','Antes'); tj('After','Depois'); tj('Strategy','Estratégia'); tj('Discovery boards: current state, customer, business and market','Quadros do discovery: cenário atual, cliente, negócio e mercado');
@@ -1968,9 +2031,11 @@ window.ljLang = () => { const v = document.getElementById('ljvid'); if (!v) retu
 function renderLJ(c){
   const v = LJ, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
   const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha'));
-  const idx = [['ov','Overview'],['pb','Problem'],['pr','Discovery'],['so','Solution'],['sc','Scale'],['le','Learnings']];
+  const idx = [['ov','Overview'],['pb','Problem'],['pr','Process'],['so','Solution'],['sc','Extra scope'],['le','Learnings']];
   const brw = (src, alt, cls='') => `<div class="ljb ${cls}"><div class="ljbar"><i></i><i></i><i></i><b>itau.com.br</b></div><div class="ljbv"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
   const s = ljSrc(), sm = innerWidth < 900 ? '-720' : '';
+  const mob = (src, alt='') => `<div class="ph real ljph"><div class="sc"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
+  const devs = (desk, m, cap, alt) => `<figure class="ljdev" data-r><figcaption class="fcap">${cap}</figcaption><div class="dw">${brw(desk, alt, 'scroll')}<div class="mw">${mob(m)}</div></div></figure>`;
   return `<div class="c2 lj">
   <nav class="cidx" aria-label="On this page">${idx.map(x=>`<a href="#${x[0]}" data-t="${x[0]}"><i></i><span>${x[1]}</span></a>`).join('')}</nav>
   <header class="ljh">
@@ -1980,66 +2045,63 @@ function renderLJ(c){
         <div><p class="hk" data-r>${v.kicker}</p><h1 data-r="words">${c.title}</h1></div>
         <p class="sub" data-r style="--d:.35s">${c.sub}</p>
       </div>
-      <figure class="ljv" data-r style="--d:.2s">
-        <video id="ljvid" muted playsinline loop autoplay preload="auto" poster="${s.replace('showcase','poster')}.jpg" src="${s}${sm}.mp4" aria-label="Showcase video of the Laranjinha case"></video>
-        <figcaption><span class="lbl"><i></i>Showcase · 32s</span><button class="pp" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pl" d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button><i class="bar"><i></i></i></figcaption>
-      </figure>
       <div class="hmeta" data-r style="--d:.4s">${v.meta.map(m=>`<div class="m${m[2]?' out':''}"><p class="ml">${m[0]}</p><p class="mv">${m[1]}</p></div>`).join('')}<p class="rt">${v.read}</p></div>
     </div>
   </header>
+  <section class="ljpin" aria-label="Showcase video"><div class="stk">
+    <figure class="ljv">
+      <video id="ljvid" muted playsinline loop preload="auto" poster="${s.replace('showcase','poster')}.jpg" src="${s}${sm}.mp4" aria-label="Showcase video of the Laranjinha case"></video>
+      <div class="ljhint"><span>${tj('Scroll to play ↓','Role para assistir ↓')}</span></div>
+      <figcaption><span class="lbl"><i></i>Showcase · 32s</span><button class="pp" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pl" d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button><i class="bar"><i></i></i><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="M23 9l-6 6M17 9l6 6"/></svg><span>${tj('Sound on','Ativar som')}</span></button></figcaption>
+    </figure>
+  </div></section>
 
   <section class="sec" data-sec="ov"><div class="inner">
-    ${head('Overview', tj('The short version.','A versão curta.'))}
+    ${head('Overview','In 30 seconds')}
     <div class="tl3">${v.tldr.map((x,i)=>`<div data-r style="--d:${i*.1}s"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-    <div class="ba">${v.ba.map((b,i)=>`<div class="b" data-r style="--d:${i*.1}s"><p class="bl">${b[0]}</p><p class="bv"><span class="o">${b[1]}</span><span class="ar2">→</span><span class="n${i===2?' sm':''}">${i===2?b[2]:countify(b[2])}</span></p><p class="bd">${b[3]}</p></div>`).join('')}</div>
+    <div class="ba">${v.ba.map((b,i)=>`<div class="b${b[4]?' sm':''}" data-r style="--d:${i*.1}s"><p class="bl">${b[0]}</p><p class="bv"><span class="o">${b[1]}</span><span class="ar2">→</span><span class="n${b[4]?' sm':''}">${b[4]?b[2]:countify(b[2])}</span></p><p class="bd">${b[3]}</p></div>`).join('')}</div>
     <div data-r>${FOOT}</div>
   </div></section>
 
   <section class="sec" data-sec="pb" style="background:#fafafa"><div class="inner">
     ${head('Problem', v.pTitle)}
     <p class="lead2" data-r>${v.pLead}</p>
-    <div class="ljgoal" data-r><div class="g"><p class="n"><span class="cnt" data-to="9000" data-pre="" data-suf="" data-comma="1">9,000</span></p><p class="l">${tj('Credentialing goal · Aug 2025 – 2026','Meta de credenciamento · ago/2025 – 2026')}</p><i class="tr"><i style="--w:100%"></i></i></div>
-      <div class="g o"><p class="n"><span class="cnt" data-to="2700" data-pre="" data-suf="" data-comma="1">2,700</span></p><p class="l">${tj('Where we were','Onde estávamos')}</p><i class="tr"><i style="--w:30%"></i></i></div></div>
-    <div class="was ljwas"><figure class="pf" data-r><figcaption class="fcap">${v.wasCap}</figcaption>${brw('assets/lj/before-desk-full.jpg', tj('The old Laranjinha step on desktop','A etapa antiga da Laranjinha no desktop'), 'scroll')}</figure>
+    <p class="ljnote" data-r>${v.pNote}</p>
+    <div class="was ljwas">${devs('assets/lj/before-desk-full.jpg','assets/lj/before-mob.jpg', tj('Before · the Laranjinha step · desktop &amp; mobile','Antes · a etapa da Laranjinha · desktop e mobile'), tj('The old Laranjinha step on desktop','A etapa antiga da Laranjinha no desktop'))}
       <div class="wtx" data-r style="--d:.1s"><p class="k">How it was</p><h3>${v.wasTitle}</h3>
       <ul>${v.was.map((w,i)=>`<li><span class="no">0${i+1}</span><span><b>${w[0]}</b> ${w[1]}</span></li>`).join('')}</ul></div></div>
     <h3 class="ljsub" data-r>${v.rsHead}</h3>
     <div class="rs3">${v.reasons.map((r,i)=>`<div class="r" data-r style="--d:${i*.1}s"><span class="no">0${i+1}</span><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
-    <p class="q3h" data-r>In their words</p>
-    <div class="q3">${v.voc.map((q,i)=>`<figure data-r style="--d:${i*.1}s"><blockquote><span>${q[1]}</span></blockquote><figcaption>${q[0]}</figcaption></figure>`).join('')}</div>
   </div></section>
 
   <section class="sec" data-sec="pr"><div class="inner">
-    ${head('Discovery', v.procTitle)}
+    ${head('Process', v.procTitle)}
     <div class="ph4" style="--n:${v.phases.length}">${v.phases.map((p,i)=>`<div class="p" data-r style="--d:${i*.12}s"><span class="no">0${i+1}</span><h3>${p[0]}</h3><p class="du">${p[1]}</p><p class="tx">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="ljbd"><figure class="ljboard" data-r><div class="im a"><img src="assets/lj/analise.jpg" alt="" loading="lazy"></div><figcaption class="fcap">${tj('Reading the live step: where the effort piles up','Lendo a etapa atual: onde o esforço se acumula')}</figcaption></figure>
-    <figure class="ljboard" data-r style="--d:.1s"><div class="im"><img src="assets/lj/discovery.jpg" alt="" loading="lazy"></div><figcaption class="fcap">Discovery boards: current state, customer, business and market</figcaption></figure></div>
-    <div class="ljins">
-      <div class="ljfees" data-r><p class="k">${v.feesK}</p><h3>${v.feesT}</h3>
-        ${v.fees.map((f,i)=>`<div class="fr${i===2?' lo':i===0?' hi':''}"><span class="fl">${f[0]}</span><i class="tr"><i style="--w:${(f[1]/3.6*100).toFixed(1)}%"></i></i><b>${f[1].toFixed(2).replace('.', LANG==='pt'?',':'.')}%</b><span class="fd">${f[2]}</span></div>`).join('')}</div>
-      <div class="ljlev" data-r style="--d:.1s"><p class="k">${v.leversK}</p><ul>${v.levers.map((l,i)=>`<li style="--i:${i}">${l}</li>`).join('')}</ul>
-        <p class="k k2">${v.roleK}</p><h3>${v.roleT}</h3><ol>${v.role.map(r=>`<li><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ol></div>
-    </div>
-    <p class="q3h" data-r>${v.stratK}</p>
-    <div class="ljst">${v.strat.map((x,i)=>`<figure class="${x[4]?'on':''}" data-r style="--d:${i*.1}s"><div class="pic"><img src="${x[3]}" alt="" loading="lazy"></div><figcaption><span class="no">Strategy ${x[0]}</span>${x[4]?`<span class="ch">${v.chosen}</span>`:''}<h3>${x[1]}</h3><p>${x[2]}</p></figcaption></figure>`).join('')}</div>
+    <div class="ljrole" data-r><p class="k">${v.roleK}</p><h3>${v.roleT}</h3><ol>${v.role.map((r,i)=>`<li style="--i:${i}"><span class="no">0${i+1}</span><b>${r[0]}</b> ${r[1]}</li>`).join('')}</ol></div>
   </div></section>
 
   <section class="sec" data-sec="so"><div class="inner">
     ${head('Solution', v.decTitle)}
+    ${devs('assets/lj/after-desk.jpg','assets/lj/after-mob.jpg', tj('After · the new Laranjinha step · desktop &amp; mobile','Depois · a nova etapa da Laranjinha · desktop e mobile'), tj('The new Laranjinha page','A nova página da Laranjinha'))}
+    <p class="q3h" data-r>${tj('Desktop · before and after','Desktop · antes e depois')}</p>
     <figure class="ljcmp" data-r><div class="cw" style="--p:50%"><img class="a" src="assets/lj/after-desk.jpg" alt="${tj('The new Laranjinha page','A nova página da Laranjinha')}"><div class="bf"><img src="assets/lj/before-desk.jpg" alt="${tj('The old Laranjinha page','A página antiga da Laranjinha')}"></div>
       <span class="tg l">Before</span><span class="tg r">After</span><div class="hd" role="slider" tabindex="0" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div><figcaption class="fcap">${v.cmpK}</figcaption></figure>
+    <p class="q3h" data-r>${tj('Mobile · before and after','Mobile · antes e depois')}</p>
+    <div class="ljmb"><figure class="pf" data-r><figcaption class="fcap">Before</figcaption>${mob('assets/lj/before-mob.jpg')}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf" data-r style="--d:.1s"><figcaption class="fcap">After</figcaption>${mob('assets/lj/after-mob.jpg')}</figure></div>
     <div class="dec">${v.decisions.map((d,i)=>`<div class="dc"><div class="dt" data-r><span class="no">DECISION 0${i+1}</span><h3>${d[0]}</h3><p>${d[1]}</p><span class="tag">${d[2]}</span></div>
       <div class="dv lj-dv" data-r style="--d:.1s"><figure class="pf dvw"><figcaption class="fcap">${d[4]}</figcaption>${d[5]?`<div class="ph real ljph"><div class="sc"><img src="${d[3]}" alt="" loading="lazy"></div></div>`:brw(d[3],'')}</figure></div></div>`).join('')}</div>
+    <div class="ljres lt">${v.results.map((r,i)=>`<div class="k" data-r style="--d:${i*.12}s"><p class="kk">${tj('Result','Resultado')}</p><p class="vl">${countify(r[0])}</p><p class="lb">${r[1]}</p><p class="ds">${r[2]}</p></div>`).join('')}</div>
   </div></section>
 
   <section class="sec ljsc" data-sec="sc"><div class="inner">
     ${head(v.scK, v.scT)}
     <p class="lead2" data-r>${v.scLead}</p>
+    <div class="ljplan">${v.plan.map((p,i)=>`<div class="pl${i?' g':''}" data-r style="--d:${i*.1}s"><span class="k">${p[0]}</span><p>${p[1]}</p></div>`).join('')}</div>
+    <p class="q3h" data-r>${tj('First folds · before and after','Primeiras dobras · antes e depois')}</p>
     <div class="ljmf" data-r>
       <div class="tabs" role="tablist">${v.mfes.map((m,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}"><span class="no">0${i+1}</span>${m[0]}<i></i></button>`).join('')}</div>
-      <div class="stage">${v.mfes.map((m,i)=>`<figure class="${i?'':'on'}">${brw(m[1], m[0])}<figcaption>${m[2]}</figcaption></figure>`).join('')}</div>
+      <div class="stage">${v.mfes.map((m,i)=>`<div class="pair${i?'':' on'}"><figure class="pf${m[1]?'':' none'}"><figcaption class="fcap">Before</figcaption>${m[1]?mob(m[1], m[0]):`<div class="ph real ljph emp"><span>${tj('No earlier version','Sem versão anterior')}</span></div>`}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf"><figcaption class="fcap">After</figcaption>${mob(m[2], m[0])}</figure></div>`).join('')}</div>
     </div>
-    <div class="ljres">${v.results.map((r,i)=>`<div class="k" data-r style="--d:${i*.12}s"><p class="vl">${countify(r[0])}</p><p class="lb">${r[1]}</p><p class="ds">${r[2]}</p></div>`).join('')}</div>
   </div></section>
 
   <section class="sec" data-sec="le" style="background:#fafafa"><div class="inner">
@@ -2057,16 +2119,28 @@ function renderLJ(c){
 }
 function startLJ(root){
   const v = root.querySelector('#ljvid'); if (!v) return;
-  const f = v.closest('.ljv'), btn = f.querySelector('.pp'), bar = f.querySelector('.bar i');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  const f = v.closest('.ljv'), pin = root.querySelector('.ljpin'), btn = f.querySelector('.pp'), bar = f.querySelector('.bar i'), snd = f.querySelector('.snd');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, mob = () => innerWidth <= 900;
+  let user = false, full = false;
   const sync = () => { f.classList.toggle('paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); };
-  const tog = () => { v.paused ? v.play().catch(()=>{}) : v.pause(); };
+  const tog = () => { user = true; v.paused ? v.play().catch(()=>{}) : v.pause(); };
   btn.addEventListener('click', e => { e.stopPropagation(); tog(); }); v.addEventListener('click', tog);
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
   v.addEventListener('timeupdate', () => { bar.style.width = (v.currentTime / (v.duration||32) * 100) + '%'; });
   f.querySelector('.bar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); v.currentTime = (e.clientX - r.left) / r.width * (v.duration||32); });
-  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) v.pause(); else if (!f._user && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(()=>{}); }), {threshold:.25}).observe(v);
-  btn.addEventListener('click', () => { f._user = v.paused; });
+  snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted)); snd.querySelector('span').textContent = v.muted ? L('Sound on','Ativar som') : L('Sound off','Desativar som'); if (v.paused) v.play().catch(()=>{}); });
+  /* the video grows with the scroll and only plays once it fills the screen */
+  const tick = () => { if (!document.body.contains(pin)) { removeEventListener('scroll', tick); removeEventListener('resize', tick); return; }
+    const r = pin.getBoundingClientRect(), vh = innerHeight;
+    let q = mob() ? 1 : Math.min(1, Math.max(0, -r.top / (vh * .7)));
+    if (rm && !mob()) q = 1;
+    f.style.setProperty('--q', q.toFixed(4));
+    const vis = r.bottom > vh * .35 && r.top < vh * .65;
+    const nowFull = mob() ? (r.top < vh * .6 && r.bottom > vh * .4) : (q >= .995 && r.bottom > vh * .5);
+    f.classList.toggle('full', nowFull && !mob());
+    if (nowFull && !full) { full = true; if (!user && !rm) { if (v.currentTime > 31 || v.currentTime < .2) v.currentTime = 0; v.play().catch(()=>{}); } }
+    else if (!nowFull && full) { full = false; if (!user || !vis) v.pause(); if (!vis) user = false; } };
+  addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
   // before / after compare
   const cw = root.querySelector('.ljcmp .cw');
   if (cw) { const hd = cw.querySelector('.hd'); let dn = false;
@@ -2081,7 +2155,7 @@ function startLJ(root){
   }
   // MFE tabs, auto-advance until the visitor picks one
   const mf = root.querySelector('.ljmf');
-  if (mf) { const bs = [...mf.querySelectorAll('.tabs button')], fs = [...mf.querySelectorAll('.stage figure')]; let i = 0, tm = 0, user = false;
+  if (mf) { const bs = [...mf.querySelectorAll('.tabs button')], fs = [...mf.querySelectorAll('.stage .pair')]; let i = 0, tm = 0, user = false;
     const go = n => { i = n; bs.forEach((b,k) => b.setAttribute('aria-selected', k === n)); fs.forEach((f,k) => f.classList.toggle('on', k === n)); mf.style.setProperty('--k', n); };
     const loop = () => { clearTimeout(tm); if (user) return; tm = setTimeout(() => { if (!document.body.contains(mf)) return; go((i + 1) % bs.length); loop(); }, 4200); };
     bs.forEach((b,k) => b.addEventListener('click', () => { user = true; clearTimeout(tm); go(k); }));
