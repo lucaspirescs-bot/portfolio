@@ -1570,6 +1570,10 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .mpc .im .bg.soonv span{font-size:clamp(28px,4vw,64px)}
 .sp-frame .vis.ljcov img.lcm{transition:top 1s var(--ease)!important}
 .sp-media:hover .vis.cur.ljcov img.lcm{top:calc(12cqh - 14px)!important}
+.lj .ljmf .pair figure{overflow:visible}
+.lj .ljlive{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:500 14px/1 "Geist",sans-serif;text-decoration:none;transition:background .3s,border-color .3s,color .3s}
+.lj .ljlive i{font-style:normal;color:var(--accent);transition:transform .3s var(--ease)}
+.lj .ljlive:hover{background:#fff;color:#111;border-color:#fff}.lj .ljlive:hover i{transform:translate(2px,-2px)}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -2137,9 +2141,9 @@ const LJ = {
   scLead: tj('The goal of the project was the Laranjinha facelift, and nothing more. But the new Laranjinha MFE got <b>very positive approval from leadership</b>, and that earned us extra scope: refreshing the <b>first fold of other products’ landing pages</b> with the same pattern, now with a <b>bigger sponsor</b>. It wasn’t planned, and it isn’t counted as a result of the facelift.','O objetivo do projeto era o facelift da Laranjinha, e só. Mas o novo MFE da Laranjinha teve <b>uma aprovação super positiva da diretoria</b>, e isso nos rendeu um escopo extra: atualizar a <b>primeira dobra das landing pages de outros produtos</b> com o mesmo padrão, agora com um <b>sponsor maior</b>. Não estava planejado, e não entra como resultado do facelift.'),
   plan: [[tj('Planned','Planejado'), tj('The Laranjinha step facelift.','O facelift da etapa da Laranjinha.')],
          [tj('Gained along the way','Ganho no caminho'), tj('The first folds of the landing pages: account opening, business cards, Laranjinha and Pronampe.','As primeiras dobras das landing pages: abertura de conta, cartões, Laranjinha e Pronampe.')]],
-  mfes: [[tj('Account opening','Abertura de conta'), 'assets/lj/mfeb-conta.jpg', 'assets/lj/mfea-conta.jpg'],
-         [tj('Business cards','Cartões'), 'assets/lj/mfeb-cartoes.jpg', 'assets/lj/mfea-cartoes.jpg'],
-         [tj('Laranjinha','Laranjinha'), 'assets/lj/mfeb-laranjinha.jpg', 'assets/lj/mfea-laranjinha.jpg']],
+  mfes: [[tj('Account opening','Abertura de conta'), 'assets/lj/mfeb-conta.jpg', 'assets/lj/mfea-conta.jpg', 'https://www.itau.com.br/empresas/abra-sua-conta'],
+         [tj('Business cards','Cartões'), 'assets/lj/mfeb-cartoes.jpg', 'assets/lj/mfea-cartoes.jpg', 'https://www.itau.com.br/empresas/cartao-empresarial'],
+         [tj('Laranjinha','Laranjinha'), 'assets/lj/mfeb-laranjinha.jpg', 'assets/lj/mfea-laranjinha.jpg', 'https://www.itau.com.br/empresas/pagamentos-recebimentos/maquininha-cartao']],
   results: [['+60%', tj('Credentialing conversion','Conversão de credenciamento'), tj('More companies contracting Laranjinha after the facelift, the one goal of the project.','Mais empresas contratando a Laranjinha depois do facelift, o objetivo do projeto.')]],
   learnings: [tj('The experience can’t carry a weak offer alone. Splitting the problem into value proposition and experience showed what design could fix, and what it couldn’t.','A experiência não sustenta sozinha uma oferta fraca. Separar o problema em proposta de valor e experiência mostrou o que o design podia resolver, e o que não podia.'),
               tj('Clarity builds trust. Knowing what’s included and what happens next matters as much as the offer itself.','Clareza gera confiança. Saber o que está incluso e o que vem depois pesa tanto quanto a própria oferta.'),
@@ -2241,7 +2245,7 @@ function renderLJ(c){
     <p class="q3h" data-r>${tj('First folds · before and after','Primeiras dobras · antes e depois')}</p>
     <div class="ljmf" data-r>
       <div class="tabs" role="tablist">${v.mfes.map((m,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}"><span class="no">0${i+1}</span><span>${m[0]}</span><i></i></button>`).join('')}</div>
-      <div class="stage">${v.mfes.map((m,i)=>`<div class="pair${i?'':' on'}"><figure class="pf${m[1]?'':' none'}"><figcaption class="fcap">Before</figcaption>${m[1]?mob(m[1], m[0]):`<div class="ph real ljph emp"><span>${tj('No earlier version','Sem versão anterior')}</span></div>`}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf"><figcaption class="fcap">After</figcaption>${mob(m[2], m[0])}</figure></div>`).join('')}</div>
+      <div class="stage">${v.mfes.map((m,i)=>`<div class="pair${i?'':' on'}"><figure class="pf${m[1]?'':' none'}"><figcaption class="fcap">Before</figcaption>${m[1]?mob(m[1], m[0]):`<div class="ph real ljph emp"><span>${tj('No earlier version','Sem versão anterior')}</span></div>`}</figure><span class="ar" aria-hidden="true">→</span><figure class="pf"><figcaption class="fcap">After</figcaption>${mob(m[2], m[0])}${m[3]?`<a class="ljlive" href="${m[3]}" target="_blank" rel="noopener"><span>${tj('See it live','Ver no ar')}</span><i aria-hidden="true">↗</i></a>`:''}</figure></div>`).join('')}</div>
     </div>
   </div></section>
 
