@@ -1561,6 +1561,9 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .ljfl img.bk{transform:rotateY(180deg)!important}
 .ljfl .shd{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%);opacity:0;pointer-events:none;-webkit-mask:url(assets/lj/lj-front.webp) center/contain no-repeat;mask:url(assets/lj/lj-front.webp) center/contain no-repeat;backface-visibility:hidden}
 .ljcov .lcm .ljfl{position:absolute;left:0;right:0;top:9%;height:118%}
+.lj .ljm>.ljst,.lj .ljm>.ljan{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lj .ljm>.ljan{opacity:0}.lj .ljm>.ljan.on{opacity:1}.lj .ljm>.ljst.off{opacity:0}
+::view-transition-old(lj-mach),::view-transition-new(lj-mach){height:100%;object-fit:contain}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -2145,10 +2148,16 @@ window.ljLang = () => { const v = document.getElementById('ljvid'); if (!v) retu
   v.poster = s.replace('showcase','poster') + '.jpg'; v.src = s + (innerWidth < 900 ? '-720' : '') + '.mp4'; v.currentTime = tm; if (was) v.play().catch(()=>{}); };
 const IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
 function hydrateSpin(root){ (root||document).querySelectorAll('[data-spin]').forEach(e => { if (e.firstChild) return;
-  if (IS_SAFARI) { e.innerHTML = '<img src="assets/lj/laranjinha-spin-safari.webp" alt="" decoding="async">'; return; }
-  const v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto';
-  v.src = 'assets/lj/laranjinha-spin.webm'; e.appendChild(v); const pl = () => v.play().catch(()=>{}); pl();
-  new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? pl() : v.pause())).observe(e); }); }
+  /* starts on the still front frame (the same one as the home cover), then spins once any page transition is over */
+  const st = new Image(); st.className = 'ljst'; st.alt = ''; st.decoding = 'sync'; st.src = 'assets/lj/lj-still.webp'; e.appendChild(st);
+  const show = a => { a.classList.add('on'); st.classList.add('off'); };
+  const go = () => { if (!e.isConnected) return;
+    if (IS_SAFARI) { const a = new Image(); a.className = 'ljan'; a.alt = ''; a.onload = () => show(a); a.src = 'assets/lj/laranjinha-spin-safari.webp'; e.appendChild(a); return; }
+    const v = document.createElement('video'); v.className = 'ljan'; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto';
+    v.addEventListener('playing', () => show(v), {once:true});
+    v.src = 'assets/lj/laranjinha-spin.webm'; e.appendChild(v); const pl = () => v.play().catch(()=>{}); pl();
+    new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? pl() : v.pause())).observe(e); };
+  (window.ljVT || Promise.resolve()).then(() => setTimeout(go, 150)); }); }
 function hydrate3d(root){ (root||document).querySelectorAll('[data-lj3d]').forEach(e => { if (!e.hasAttribute('data-spin')) e.setAttribute('data-spin',''); }); hydrateSpin(root); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hydrate3d()); else setTimeout(() => hydrate3d(), 0);
 function renderLJ(c){
@@ -2470,6 +2479,7 @@ function route(){
     const de = document.documentElement, tn = h1 === 'travel-notice' && current === 'home', lj = h1 === 'laranjinha' && current === 'home';
     if (tn) de.classList.add('vt-tn'); if (lj) de.classList.add('vt-lj');
     const t = document.startViewTransition(() => route2());
+    if (lj) { window.ljVT = t.finished.catch(()=>{}); window.ljVT.then(() => window.ljVT = null); }
     t.finished.finally(() => de.classList.remove('vt-tn','vt-lj')); return;
   }
   route2();
