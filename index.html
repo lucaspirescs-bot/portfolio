@@ -1591,6 +1591,8 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 /* keep the active cover on top: the Travel notice phone renders in a shadow root that ignores the parent visibility */
 .sp-frame .vis{z-index:0}.sp-frame .vis.on{z-index:1}.sp-frame .vis.cur{z-index:2}
 .sp-frame .vis:not(.on) .tnh{visibility:hidden;opacity:0}
+/* case phones are not draggable: let the page scroll over them on touch (the bare hero .ph rule sets touch-action:none) */
+:is(.c2,.tcov,.ljcov) .ph{touch-action:pan-y pinch-zoom}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
