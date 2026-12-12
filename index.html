@@ -1593,6 +1593,38 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .sp-frame .vis:not(.on) .tnh{visibility:hidden;opacity:0}
 /* case phones are not draggable: let the page scroll over them on touch (the bare hero .ph rule sets touch-action:none) */
 :is(.c2,.tcov,.ljcov) .ph{touch-action:pan-y pinch-zoom}
+/* ===== Spinola P2P case ===== */
+.spn .ph.real,.tcov.spc .ph{background:#121212!important}
+.spn .ph.real img,.tcov.spc .ph img{object-position:top}
+.spn .ba .bv{align-items:center}
+.spn .ba .tgt{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(254,100,32,.4);border-radius:99px;padding:6px 9px;flex:none}
+.spn .spi{margin-top:40px}
+.spn .spi .b{background:#fff;box-shadow:0 0 0 1px #ececec}
+.spn .splead{text-align:center;max-width:640px;margin:-20px auto 0;color:#666;font-size:17px;line-height:1.5}
+.spn .rs4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.spfc{display:flex;align-items:center;justify-content:center;gap:12px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}
+.spfc::-webkit-scrollbar{display:none}
+.spfc .nd{flex:none;border:1px solid #dcdcdc;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.2;color:#222;white-space:nowrap}
+.spfc .nd.st{background:#111;color:#fff;border-color:#111}
+.spfc .nd.end{border-color:var(--accent);color:var(--accent);font-weight:600}
+.spfc .ar{flex:none;width:22px;height:1.5px;background:#bdbdbd;position:relative}
+.spfc .ar::after{content:"";position:absolute;right:-1px;top:50%;width:6px;height:6px;border-top:1.5px solid #bdbdbd;border-right:1.5px solid #bdbdbd;transform:translateY(-50%) rotate(45deg)}
+.spfc .dm{flex:none;width:104px;height:104px;display:grid;place-items:center;position:relative;margin:0 6px}
+.spfc .dm::before{content:"";position:absolute;inset:15px;border:1.5px solid var(--accent);border-radius:10px;transform:rotate(45deg);background:#fff}
+.spfc .dm .q{position:relative;font-size:13px;font-weight:600;text-align:center;line-height:1.2;max-width:72px}
+.spfc .brs{flex:none;display:flex;flex-direction:column;gap:20px;padding:6px 0 6px 18px;border-left:1.5px solid #bdbdbd;border-right:1.5px solid #bdbdbd;padding-right:18px}
+.spfc .rw{display:flex;align-items:center;gap:10px}
+.spfc .tg{flex:none;font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:99px;padding:6px 9px;min-width:46px;text-align:center}
+.spwf,.spall{margin:56px 0 0;display:flex;flex-direction:column;gap:16px}
+.spwf .im,.spall .im{border-radius:22px;overflow:hidden;background:#0b0b0b}
+.spwf img,.spall img{display:block;width:100%;height:auto}
+.spdk{margin:0 auto;max-width:1100px;display:flex;flex-direction:column;gap:16px}
+.spdk .ljbv img{display:block;width:100%}
+.spn .spst img{opacity:0;transition:opacity .6s var(--ease)}
+.spn .spst img.on{opacity:1}
+.spn .wkc .tx b span{max-height:none;opacity:1;margin:0;color:inherit;font-size:inherit;line-height:inherit}
+@media (max-width:1100px){.spn .rs4{grid-template-columns:repeat(2,minmax(0,1fr))}.spfc{justify-content:flex-start;margin-inline:calc(var(--px)*-1);padding-inline:var(--px)}}
+@media (max-width:900px){.spn .rs4{grid-template-columns:minmax(0,1fr)}.spn .ba .tgt{font-size:10px}}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1641,12 +1673,12 @@ Product designer at @Itaú</span></h1>
   <section class="cases" id="cases">
     <div class="sec-intro"><div class="sec-head center"><div><p class="sec-k" data-r>Projects</p><h2 class="sec-t" data-r="words" style="--d:.08s">Selected cases</h2></div><p class="sec-s" data-r style="--d:.3s">My best work that i can share. ;)</p></div></div>
     <div class="sp" id="sp"><div class="sp-stage inner">
-      <div class="sp-head sec-head"><nav class="sp-tabs" data-r style="--d:.2s" aria-label="Cases"><button type="button" data-k="0" aria-current="true"><span class="ar">01</span>Laranjinha</button><button type="button" data-k="1"><span class="ar">02</span>Travel notice</button><button type="button" data-k="2"><span class="ar">03</span>New case</button></nav></div>
-      <a class="sp-media" data-r style="--d:.15s" id="spm" href="#laranjinha" aria-label="View case"><div class="sp-frame" id="spf"><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcx"><img class="lcm" src="assets/lj/lj-still.webp" alt="" loading="lazy" decoding="async"></span></div><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div><div class="vis soonv nw"><span>New case</span></div></div><span class="cnt" id="spc">01 / 03</span><span class="sp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
+      <div class="sp-head sec-head"><nav class="sp-tabs" data-r style="--d:.2s" aria-label="Cases"><button type="button" data-k="0" aria-current="true"><span class="ar">01</span>Laranjinha</button><button type="button" data-k="1"><span class="ar">02</span>Travel notice</button><button type="button" data-k="2"><span class="ar">03</span>Spinola</button></nav></div>
+      <a class="sp-media" data-r style="--d:.15s" id="spm" href="#laranjinha" aria-label="View case"><div class="sp-frame" id="spf"><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcx"><img class="lcm" src="assets/lj/lj-still.webp" alt="" loading="lazy" decoding="async"></span></div><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div><div class="vis"><div class="tcov spc"><div class="pwin"><div class="hsw"><div class="ph real"><img src="assets/sp/landing.png" alt="" loading="lazy" decoding="async"></div></div></div></div></div></div><span class="cnt" id="spc">01 / 03</span><span class="sp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></a>
       <div class="sp-list" data-r style="--d:.3s">
         <article class="sp-it on" data-v="0" data-href="#laranjinha"><a class="thumb" href="#laranjinha" aria-label="View case"><div class="vis ljcov"><i class="lcg" aria-hidden="true"></i><span class="lcx"><img class="lcm" src="assets/lj/lj-still.webp" alt="" loading="lazy" decoding="async"></span></div></a><p class="co ln"><span>Itaú · 2026</span></p><h3 class="ln d1"><span>Facelift on Laranjinha</span></h3><p class="ds ln d2"><span>Turning Itaú’s card machine into a clear offer inside business account opening.</span></p><div class="mt ln d3"><div class="mtr"><div><b>+60%</b><span>Credentialing</span></div></div></div><div class="ln d4"><div><a class="go2" href="#laranjinha">View case ↗</a></div></div></article>
         <article class="sp-it" data-v="1" data-href="#travel-notice"><a class="thumb" href="#travel-notice" aria-label="View case"><div class="vis"><div class="tcov"><div class="pwin"><div class="hsw"><div class="ph tnph"><div class="tnh" data-tnp data-still data-from="12.5" data-to="12.5"></div></div></div></div></div></div></a><p class="co ln"><span>Bradesco · 2025</span></p><h3 class="ln d1"><span>Facelift on the Travel notice feature</span></h3><p class="ds ln d2"><span>Reducing wrongful card blocks abroad with a simple, conversational flow.</span></p><div class="mt ln d3"><div class="mtr"><div><b>30x</b><span>Insurance sales</span></div><div><b>-50%</b><span>Complaints</span></div></div></div><div class="ln d4"><div><a class="go2" href="#travel-notice">View case ↗</a></div></div></article>
-        <article class="sp-it" data-v="2" data-href=""><a class="thumb" aria-label="Coming soon"><div class="vis soonv nw"><span>New case</span></div></a><p class="co ln"><span>New case</span></p><h3 class="ln d1"><span>Something new is coming</span></h3><p class="ds ln d2"><span>A new case will be published here soon.</span></p><div class="ln d4"><div><span class="soon">Coming soon</span></div></div></article>
+        <article class="sp-it" data-v="2" data-href="#spinola"><a class="thumb" href="#spinola" aria-label="View case"><div class="vis"><div class="tcov spc"><div class="pwin"><div class="hsw"><div class="ph real"><img src="assets/sp/landing.png" alt="" loading="lazy" decoding="async"></div></div></div></div></div></a><p class="co ln"><span>Spinola P2P · 2025</span></p><h3 class="ln d1"><span>Crypto at the speed of PIX</span></h3><p class="ds ln d2"><span>A non-custodial on/off-ramp to buy and sell crypto with PIX, no account needed.</span></p><div class="mt ln d3"><div class="mtr"><div><b>70+</b><span>Screens designed</span></div><div><b>5</b><span>Weeks, end to end</span></div></div></div><div class="ln d4"><div><a class="go2" href="#spinola">View case ↗</a></div></div></article>
       </div>
       <p class="sp-prog" aria-hidden="true"><span>Scroll</span> <b><i></i></b></p>
     </div></div>
@@ -2178,6 +2210,164 @@ tj('Before','Antes'); tj('After','Depois'); tj('Strategy','Estratégia'); tj('Di
     sub: tj('Repositioning Itaú’s card machine inside business account opening, and lifting <b>credentialing conversion by 60%</b>.','Reposicionando a maquininha do Itaú dentro da abertura de conta PJ, com <b>+60% na conversão de credenciamento</b>.'),
     bg: 'assets/lj/cover.jpg', w: 520 }; else o[k] = CASES[k]; });
   Object.keys(CASES).forEach(k => delete CASES[k]); Object.assign(CASES, o); })();
+/* ===== Spinola P2P case (renderSP) ===== */
+const SP = {
+  kicker: tj('Spinola P2P · On/off-ramp','Spinola P2P · On/off-ramp'),
+  meta: [[tj('Team','Time'), tj('Lucas Pires &amp; Guilherme Zanin','Lucas Pires e Guilherme Zanin')], [tj('Timeline','Período'), tj('5 weeks · 2025','5 semanas · 2025')], [tj('Device','Device'), tj('Desktop &amp; mobile','Desktop e mobile')], [tj('Delivered','Entregas'), tj('70+ screens','70+ telas'), 1]],
+  read: tj('4 min read','4 min de leitura'),
+  tldr: [[tj('Problem','Problema'), tj('Buying crypto in Brazil still feels risky. People want speed and control of their own assets, but most on/off-ramps are slow, custodial or confusing.','Comprar cripto no Brasil ainda parece arriscado. As pessoas querem velocidade e controle dos próprios ativos, mas a maioria das on/off-ramps é lenta, custodial ou confusa.')],
+         [tj('What we did','O que fizemos'), tj('Benchmarking, stakeholder interviews and competitive analysis led to a UX strategy, a linear buy and sell flow, wireframes and 70+ screens for mobile and desktop, plus the landing page.','Benchmarking, entrevistas com stakeholders e análise competitiva levaram a uma estratégia de UX, um fluxo linear de compra e venda, wireframes e mais de 70 telas para mobile e desktop, além da landing page.')],
+         [tj('Expected impact','Impacto esperado'), tj('A conversion anyone can finish in a few steps, with every fee shown upfront and fewer costly mistakes in an operation that can’t be undone.','Uma conversão que qualquer pessoa conclui em poucos passos, com todas as taxas à vista e menos erros caros numa operação que não pode ser desfeita.')]],
+  kpis: [[tj('Flow completion','Conclusão do fluxo'), '65–75%', tj('Buy and sell operations completed end to end','Operações de compra e venda concluídas de ponta a ponta')],
+         [tj('Wrong PIX keys','Chaves PIX erradas'), '≤5%', tj('Incorrect PIX key entries','Chaves PIX informadas incorretamente')],
+         [tj('First 30 days','Primeiros 30 dias'), '1,500', tj('Successful transactions after launch','Transações concluídas depois do lançamento')]],
+  foot: tj('Expected results: <em>this was a design-driven project, so these are the KPIs defined for launch, not measured results.</em>','Resultados esperados: <em>este foi um projeto focado em design, então estes são os KPIs definidos para o lançamento, não resultados medidos.</em>'),
+  pTitle: tj('Crypto still feels like a leap of faith.','Cripto ainda parece um salto no escuro.'),
+  pLead: tj('People struggle to find an on/off-ramp that is <b>fast, secure, non-custodial and simple enough for everyday use</b>. In a high-risk financial operation, any doubt makes people give up, or hand their money to someone else.','As pessoas não encontram uma on/off-ramp que seja <b>rápida, segura, não custodial e simples o bastante para o dia a dia</b>. Numa operação financeira de alto risco, qualquer dúvida faz a pessoa desistir, ou entregar o dinheiro na mão de outra empresa.'),
+  insHead: tj('Three insights from research.','Três insights da pesquisa.'),
+  insLead: tj('Through benchmarking, stakeholder interviews and competitive analysis, we uncovered three key insights.','Com benchmarking, entrevistas com stakeholders e análise competitiva, encontramos três insights principais.'),
+  ins: [['21%', tj('of Brazilians avoid crypto for fear of scams','dos brasileiros evitam cripto por medo de golpes')],
+        ['75%', tj('of investors say security is what earns their trust','dos investidores dizem que a segurança é o que conquista a confiança deles')],
+        ['R$ 8B', tj('were traded via P2P','foram negociados via P2P')]],
+  rsHead: tj('What people need to feel safe.','O que as pessoas precisam para se sentir seguras.'),
+  reasons: [[tj('Speed','Velocidade'), tj('A conversion as fast as a PIX transfer, with no account to create and no app to install.','Uma conversão tão rápida quanto um PIX, sem criar conta e sem baixar app.')],
+            [tj('Control','Controle'), tj('Non-custodial: the crypto goes straight to the user’s own wallet, never held by the platform.','Não custodial: a cripto vai direto para a carteira do usuário, sem ficar com a plataforma.')],
+            [tj('Clarity','Clareza'), tj('Every fee and rate visible before paying, so nothing feels hidden.','Todas as taxas e cotações visíveis antes de pagar, para nada parecer escondido.')]],
+  procTitle: tj('From discovery to 70+ screens in five weeks.','Do discovery a 70+ telas em cinco semanas.'),
+  phases: [[tj('Discovery','Discovery'), tj('Benchmark · Interviews','Benchmark · Entrevistas'), tj('Benchmarked on/off-ramps, interviewed stakeholders and analysed competitors to find where trust breaks.','Fizemos benchmark de on/off-ramps, entrevistamos stakeholders e analisamos concorrentes para entender onde a confiança se quebra.'), [tj('Benchmark','Benchmark'), tj('Stakeholder interviews','Entrevistas com stakeholders'), tj('3 key insights','3 insights principais')]],
+           [tj('Planning','Planejamento'), tj('UX strategy','Estratégia de UX'), tj('Turned the insights into four principles: fee clarity, few steps, trust indicators and error prevention.','Transformamos os insights em quatro princípios: clareza de taxas, poucos passos, sinais de confiança e prevenção de erros.'), [tj('UX strategy','Estratégia de UX'), tj('4 principles','4 princípios')]],
+           [tj('Sketching','Rascunhos'), tj('Flowchart · Wireframes','Fluxograma · Wireframes'), tj('Mapped buy and sell as two linear paths and wireframed the essential steps before any visual design.','Mapeamos compra e venda como dois caminhos lineares e fizemos wireframes dos passos essenciais antes do visual.'), [tj('Flowchart','Fluxograma'), tj('Wireframes','Wireframes')]],
+           [tj('Prototyping','Prototipação'), tj('UI · Prototype','UI · Protótipo'), tj('Designed 70+ screens for mobile and desktop, the landing page and an admin area for volume and coupons.','Desenhamos mais de 70 telas para mobile e desktop, a landing page e uma área admin para volume e cupons.'), [tj('70+ screens','70+ telas'), tj('Landing page','Landing page'), tj('Admin','Admin')]],
+           [tj('Adjustments','Ajustes'), tj('Review · Iteration','Revisão · Iteração'), tj('Reviewed the flow with the client and refined validation, warnings and the review step.','Revisamos o fluxo com o cliente e refinamos validações, avisos e a etapa de revisão.'), [tj('Refinements','Refinamentos'), tj('Final flow','Fluxo final')]]],
+  stHead: tj('The UX strategy: four principles.','A estratégia de UX: quatro princípios.'),
+  strat: [[tj('Clarity of fees and rates','Clareza de taxas e cotações'), tj('A full breakdown of fees and rates is shown before any transaction.','O detalhamento completo de taxas e cotações aparece antes de qualquer transação.')],
+          [tj('Low-step conversion','Conversão em poucos passos'), tj('The conversion flow became clear, linear steps.','O fluxo de conversão virou passos claros e lineares.')],
+          [tj('Trust indicators','Sinais de confiança'), tj('Microcopy, on-chain transparency and a simpler hierarchy reinforce safety.','Microcopy, transparência on-chain e uma hierarquia mais simples reforçam a segurança.')],
+          [tj('Error prevention','Prevenção de erros'), tj('Field validation, network warnings and review screens keep each step safe.','Validação de campos, avisos de rede e telas de revisão deixam cada passo seguro.')]],
+  fcHead: tj('Buy and sell, as two straight lines.','Compra e venda, em duas linhas retas.'),
+  fc: { start: tj('Landing page','Landing page'), q: tj('Buy or sell?','Comprar ou vender?'), buy: tj('Buy','Comprar'), sell: tj('Sell','Vender'),
+        steps: [tj('Amount and network','Valor e rede'), tj('Personal details','Dados pessoais'), tj('Review order','Revisão do pedido'), tj('Payment','Pagamento')], end: tj('Done','Conclusão') },
+  wfCap: tj('Wireframes · the essential steps of buy and sell, before visual design','Wireframes · os passos essenciais de compra e venda, antes do visual'),
+  decTitle: 'Three design decisions.',
+  decisions: [[tj('The conversion starts on the first fold.','A conversão começa na primeira dobra.'), tj('No sign-up wall. The buy and sell widget is the hero of the landing page, so people can start converting in the first second, on mobile or desktop.','Sem barreira de cadastro. O widget de compra e venda é o destaque da landing page, então a pessoa começa a converter no primeiro segundo, no mobile ou no desktop.'), tj('Low-step conversion','Conversão em poucos passos'), 'assets/sp/landing.png', tj('Landing page · buy or sell right away','Landing page · compre ou venda na hora')],
+              [tj('Fees before anything else.','Taxas antes de tudo.'), tj('Amount, network and discount code on one screen, with each fee and the exact amount you get before the button. The network has its own warning, because a wrong one can’t be undone.','Valor, rede e cupom numa tela, com cada taxa e o valor exato que você recebe antes do botão. A rede tem seu próprio aviso, porque uma rede errada não tem volta.'), tj('Clarity of fees','Clareza de taxas'), 'assets/sp/buy.png', tj('Buy · amount, network and full fee breakdown','Compra · valor, rede e detalhamento das taxas')],
+              [tj('Check twice, send once.','Confira duas vezes, envie uma.'), tj('A review screen gathers every detail before the PIX QR code is generated. Then a timer keeps the quote valid while you pay, and clear notices explain what happens if data is wrong.','Uma tela de revisão reúne todos os detalhes antes de gerar o QR Code do PIX. Depois, um timer mantém a cotação válida enquanto você paga, e avisos claros explicam o que acontece se algum dado estiver errado.'), tj('Error prevention','Prevenção de erros'), 'assets/sp/review.png', tj('Review · every detail before paying','Revisão · todos os detalhes antes de pagar')]],
+  flowTitle: tj('From the landing page to the order sent.','Da landing page à ordem enviada.'),
+  chapters: [['landing', tj('Landing','Landing'), tj('Pick buy or sell and type the amount.','Escolha comprar ou vender e digite o valor.')],
+             ['buy', tj('Amount','Valor'), tj('Network, discount code and every fee.','Rede, cupom e todas as taxas.')],
+             ['info', tj('Your details','Seus dados'), tj('Name and the wallet that receives the crypto.','Nome e a carteira que recebe a cripto.')],
+             ['review', tj('Review','Revisão'), tj('Check everything, then generate the QR code.','Confira tudo e gere o QR Code.')],
+             ['send', tj('Payment','Pagamento'), tj('Pay within the time window shown on screen.','Pague dentro do prazo mostrado na tela.')],
+             ['done', tj('Done','Concluído'), tj('Order sent, with every detail to download.','Ordem enviada, com todos os detalhes para baixar.')]],
+  scTitle: tj('70+ screens for mobile and desktop.','Mais de 70 telas para mobile e desktop.'),
+  scDesk: tj('Desktop · landing page','Desktop · landing page'),
+  scAll: tj('A sample of the screens · buy, sell, personal details, admin, terms and confirmations','Uma amostra das telas · compra, venda, dados pessoais, admin, termos e confirmações'),
+  learnings: [tj('Trust is a design material. In crypto, microcopy, fee transparency and warnings matter as much as the layout.','Confiança é matéria-prima de design. Em cripto, microcopy, transparência de taxas e avisos pesam tanto quanto o layout.'),
+              tj('Fewer steps, not fewer details. The flow got shorter because nothing important was hidden: the review screen keeps every detail.','Menos passos, não menos detalhes. O fluxo ficou menor porque nada importante foi escondido: a tela de revisão mantém todos os detalhes.'),
+              tj('Define success before launch. Even in a design-driven project, setting KPIs early kept every decision tied to an outcome.','Defina o sucesso antes do lançamento. Mesmo num projeto focado em design, definir KPIs cedo manteve cada decisão ligada a um resultado.')]
+};
+tj('Expected','Esperado'); tj('Target','Meta'); tj('Screens','Telas'); tj('Insights','Insights');
+tj('Crypto at the speed of PIX','Cripto na velocidade do PIX'); tj('Spinola P2P · 2025','Spinola P2P · 2025'); tj('<span class="ar">03</span>Spinola','<span class="ar">03</span>Spinola');
+tj('A non-custodial on/off-ramp to buy and sell crypto with PIX, no account needed.','Uma on/off-ramp não custodial para comprar e vender cripto com PIX, sem criar conta.');
+tj('Screens designed','Telas desenhadas'); tj('Weeks, end to end','Semanas, de ponta a ponta');
+MKICK.spinola = SP.kicker;
+MCOVER.spinola = '<div class="bg tcov spc"><div class="pwin"><div class="hsw"><div class="ph real"><img src="assets/sp/landing.png" alt="" loading="lazy" decoding="async"></div></div></div></div>';
+/* the Spinola case takes the slot of the old "New case" placeholder */
+(() => { const o = {}; Object.keys(CASES).forEach(k => { if (k === 'business-card') o.spinola = {
+    title: tj('Crypto at the speed of PIX','Cripto na velocidade do PIX'),
+    sub: tj('Designing a non-custodial on/off-ramp so anyone in Brazil can <b>buy and sell crypto with PIX</b>, without creating an account.','Desenhando uma on/off-ramp não custodial para qualquer pessoa no Brasil <b>comprar e vender cripto com PIX</b>, sem criar conta.'),
+    bg: 'assets/sp/landing.png', w: 520 }; else o[k] = CASES[k]; });
+  Object.keys(CASES).forEach(k => delete CASES[k]); Object.assign(CASES, o); })();
+function renderSP(c){
+  const v = SP, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
+  const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha' || k === 'spinola'));
+  const idx = [['ov','Overview'],['pb','Problem'],['pr','Process'],['so','Solution'],['fl','Full flow'],['sc','Screens'],['le','Learnings']];
+  const ph = (src, alt='') => `<div class="ph real"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></div>`;
+  const F = v.fc, row = (lb) => `<div class="rw"><span class="tg">${lb}</span>${F.steps.map(s=>`<i class="ar" aria-hidden="true"></i><span class="nd">${s}</span>`).join('')}</div>`;
+  return `<div class="c2 lj spn">
+  <nav class="cidx" aria-label="On this page">${idx.map(x=>`<a href="#${x[0]}" data-t="${x[0]}"><i></i><span>${x[1]}</span></a>`).join('')}</nav>
+  <header class="chead ljhd">
+    <div class="txt" data-px=".25" data-mode="top" data-fade=".8">
+      <p class="hk" data-r>${v.kicker}</p>
+      <h1 data-r="words">${c.title}</h1><p data-r style="--d:.45s">${c.sub}</p>
+      <div class="hmeta" data-r style="--d:.6s">${v.meta.map(m=>`<div class="m${m[2]?' out':''}"><p class="ml">${m[0]}</p><p class="mv">${m[1]}</p></div>`).join('')}<p class="rt">${v.read}</p></div>
+    </div>
+    <div class="hvph hs" aria-hidden="true"><div class="pwin"><div class="hsw">${ph('assets/sp/landing.png')}</div></div></div>
+  </header>
+
+  <section class="sec" data-sec="ov"><div class="inner">
+    ${head('Overview','In 30 seconds')}
+    <div class="tl3">${v.tldr.map((x,i)=>`<div data-r style="--d:${i*.1}s"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+    <div class="ba spk">${v.kpis.map((b,i)=>`<div class="b" data-r style="--d:${i*.1}s"><p class="bl">${b[0]}</p><p class="bv"><span class="tgt">Target</span><span class="n">${/–/.test(b[1])?b[1]:countify(b[1])}</span></p><p class="bd">${b[2]}</p></div>`).join('')}</div>
+    <div data-r><p class="foot">${v.foot}</p></div>
+  </div></section>
+
+  <section class="sec" data-sec="pb" style="background:#fafafa"><div class="inner">
+    ${head('Problem', v.pTitle)}
+    <p class="lead2" data-r>${v.pLead}</p>
+    <h3 class="ljsub" data-r>${v.insHead}</h3>
+    <p class="splead" data-r>${v.insLead}</p>
+    <div class="ba spi">${v.ins.map((b,i)=>`<div class="b" data-r style="--d:${i*.1}s"><p class="bv"><span class="n">${countify(b[0])}</span></p><p class="bd">${b[1]}</p></div>`).join('')}</div>
+    <h3 class="ljsub" data-r>${v.rsHead}</h3>
+    <div class="rs3">${v.reasons.map((r,i)=>`<div class="r" data-r style="--d:${i*.1}s"><span class="no">0${i+1}</span><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="sec" data-sec="pr"><div class="inner">
+    ${head('Process', v.procTitle)}
+    <div class="ph4" style="--n:${v.phases.length}">${v.phases.map((p,i)=>`<div class="p" data-r style="--d:${i*.12}s"><span class="no">0${i+1}</span><h3>${p[0]}</h3><p class="du">${p[1]}</p><p class="tx">${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <h3 class="ljsub" data-r>${v.stHead}</h3>
+    <div class="rs3 rs4">${v.strat.map((r,i)=>`<div class="r" data-r style="--d:${i*.1}s"><span class="no">0${i+1}</span><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
+    <h3 class="ljsub" data-r>${v.fcHead}</h3>
+    <div class="spfc" data-r><span class="nd st">${F.start}</span><i class="ar" aria-hidden="true"></i><span class="dm"><span class="q">${F.q}</span></span><div class="brs">${row(F.buy)}${row(F.sell)}</div><span class="nd end">${F.end}</span></div>
+    <figure class="spwf" data-r><figcaption class="fcap">${v.wfCap}</figcaption><div class="im"><img src="assets/sp/wireframes.jpg" alt="" loading="lazy" decoding="async"></div></figure>
+  </div></section>
+
+  <section class="sec" data-sec="so"><div class="inner">
+    ${head('Solution', v.decTitle)}
+    <div class="dec">${v.decisions.map((d,i)=>`<div class="dc"><div class="dt" data-r><span class="no">DECISION 0${i+1}</span><h3>${d[0]}</h3><p>${d[1]}</p><span class="tag">${d[2]}</span></div>
+      <div class="dv" data-r style="--d:.1s"><figure class="pf dvw"><figcaption class="fcap">${d[4]}</figcaption>${ph(d[3])}</figure></div></div>`).join('')}</div>
+  </div></section>
+
+  <section class="sec wk" data-sec="fl"><div class="inner">
+    ${head('The full flow', v.flowTitle)}
+    <div class="wkg spfl">
+      <div class="wkp" data-r><figure class="pf"><figcaption class="fcap">${tj('The buy journey, step by step','A jornada de compra, passo a passo')}</figcaption><div class="ph real spst">${v.chapters.map((ch,i)=>`<img src="assets/sp/${ch[0]}.png" alt="" loading="lazy" decoding="async"${i?'':' class="on"'}>`).join('')}</div></figure></div>
+      <ol class="wkc">${v.chapters.map((ch,i)=>`<li data-r style="--d:${i*.06}s"${i?'':' class="on"'}><button type="button"><span class="no">0${i+1}</span><span class="tx"><b><span>${ch[1]}</span></b><span>${ch[2]}</span></span><i class="bar"><i></i></i></button></li>`).join('')}</ol>
+    </div>
+  </div></section>
+
+  <section class="sec" data-sec="sc"><div class="inner">
+    ${head('Screens', v.scTitle)}
+    <figure class="spdk" data-r><figcaption class="fcap">${v.scDesk}</figcaption><div class="ljb"><div class="ljbar"><i></i><i></i><i></i><b>Spinola P2P</b></div><div class="ljbv"><img src="assets/sp/desk-landing.jpg" alt="" loading="lazy" decoding="async"></div></div></figure>
+    <figure class="spall" data-r><figcaption class="fcap">${v.scAll}</figcaption><div class="im"><img src="assets/sp/screens.jpg" alt="" loading="lazy" decoding="async"></div></figure>
+  </div></section>
+
+  <section class="sec" data-sec="le" style="background:#fafafa"><div class="inner">
+    ${head('Learnings','What I learned.')}
+    <ol class="lrn">${v.learnings.map((l,i)=>`<li data-r style="--d:${i*.1}s"><span class="no">0${i+1}</span><span>${l}</span></li>`).join('')}</ol>
+  </div></section>
+
+  <section class="sec more"><div class="inner">
+    ${head('Keep exploring','More projects.')}
+    <div class="mpg">${others.map((k,i)=>{ const o=Object.assign({}, CASES[k], SOON[k]||{}), w=Object.assign({}, V2[k]||{}, SOON[k]||{}); const lk = LOCKED.has(k), tg = lk ? 'div' : 'a'; return `<${tg} class="mpc${lk?' locked':''}"${lk?'':` href="#${k}"`} data-r style="--d:${i*.1}s"><div class="im">${MCOVER[k]||(o.cls?`<div class="bg soonv ${o.cls}"><span>${o.lbl}</span></div>`:`<div class="bg" style="background-image:url(${o.bg})"></div>`)}${lk||w.tpl?'<span class="soon">Coming soon</span>':''}</div>
+      <p class="k">${w.kicker||MKICK[k]||''}</p><h3>${o.title}</h3><p class="s">${o.sub}</p>${lk?'':'<span class="go2">View case <i>→</i></span>'}</${tg}>`; }).join('')}</div>
+    <p class="mpb" data-r><a href="#cases">See all projects</a></p>
+  </div></section>
+  </div>`;
+}
+/* full flow: the phone follows the chapter list; auto-advances while on screen until the visitor picks a step */
+function startSP(root){
+  const g = root.querySelector('.spfl'); if (!g) return;
+  const lis = [...g.querySelectorAll('.wkc li')], ims = [...g.querySelectorAll('.spst img')], rm = matchMedia('(prefers-reduced-motion: reduce)').matches, D = 3600;
+  let i = 0, tm = 0, user = false, vis = false;
+  ims.forEach(im => im.loading = 'eager');
+  const go = n => { i = n; lis.forEach((l,k) => { l.classList.toggle('on', k === n); const b = l.querySelector('.bar i'); b.style.transition = 'none'; b.style.transform = 'scaleX(0)'; });
+    ims.forEach((im,k) => im.classList.toggle('on', k === n));
+    if (!user && !rm && vis) { const b = lis[n].querySelector('.bar i'); requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = `transform ${D}ms linear`; b.style.transform = 'scaleX(1)'; })); } };
+  const loop = () => { clearTimeout(tm); if (user || rm || !vis) return; tm = setTimeout(() => { if (!document.body.contains(g)) return; go((i + 1) % lis.length); loop(); }, D); };
+  lis.forEach((l,k) => l.querySelector('button').addEventListener('click', () => { user = true; clearTimeout(tm); go(k); }));
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) { go(i); loop(); } else clearTimeout(tm); }), {threshold:.35}).observe(g);
+}
 const ljSrc = () => `assets/lj/showcase-${LANG === 'pt' ? 'pt' : 'en'}`;
 window.ljLang = () => { const v = document.getElementById('ljvid'); if (!v) return; const s = ljSrc(), was = !v.paused, tm = v.currentTime;
   v.poster = s.replace('showcase','poster') + '.jpg'; v.src = s + (innerWidth < 900 ? '-720' : '') + '.mp4'; v.currentTime = tm; if (was) v.play().catch(()=>{}); };
@@ -2197,7 +2387,7 @@ function hydrate3d(root){ (root||document).querySelectorAll('[data-lj3d]').forEa
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => hydrate3d()); else setTimeout(() => hydrate3d(), 0);
 function renderLJ(c){
   const v = LJ, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
-  const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha'));
+  const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha' || k === 'spinola'));
   const idx = [['ov','Overview'],['pb','Problem'],['pr','Process'],['so','Solution'],['sc','Extra scope'],['le','Learnings']];
   const brw = (src, alt, cls='') => `<div class="ljb ${cls}"><div class="ljbar"><i></i><i></i><i></i><b>itau.com.br</b></div><div class="ljbv"><img src="${src}" alt="${alt}" loading="lazy"></div></div>`;
   const s = ljSrc(), sm = innerWidth < 900 ? '-720' : '';
@@ -2384,6 +2574,7 @@ function startLJ(root){
 }
 function renderCase(c){
   if (c.key === 'laranjinha') return renderLJ(c);
+  if (c.key === 'spinola') return renderSP(c);
   if (V2[c.key]) return renderCase2(c, V2[c.key]);
   let add;
   if (c.layout==='travel') add = `<section class="sec nt"><div class="inner stackv g126">
@@ -2525,7 +2716,7 @@ function route2(){
   const h = (location.hash||'').slice(1);
   if (CASES[h]) {
     if (current !== h) {
-      CASES[h].key = h; caseV.innerHTML = renderCase(CASES[h]); c2Index(caseV); startDemos(caseV); startLJ(caseV);
+      CASES[h].key = h; caseV.innerHTML = renderCase(CASES[h]); c2Index(caseV); startDemos(caseV); startLJ(caseV); startSP(caseV);
       home.classList.remove('on'); caseV.classList.remove('on'); void caseV.offsetWidth; caseV.classList.add('on');
       document.title = CASES[h].title + ' · Lucas Pires';
       scrollTo({top:0,behavior:'auto'});
