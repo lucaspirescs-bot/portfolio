@@ -1530,11 +1530,13 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 @media (max-width:900px){.lj .ljplan{grid-template-columns:minmax(0,1fr)}.lj .ljmf .stage{height:clamp(400px,112vw,560px)}.lj .ljmf .pair{gap:12px}.lj .ljmf .pair figure{width:40vw}.lj .ljmf .pair .ar{font-size:20px}}
 
 /* home Laranjinha cover: dark stage with the spinning machine */
-.ljcov{container-type:size;position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#3a1606 0,#160904 45%,#0b0b0c 80%)!important}
+.ljcov{container-type:size;position:relative;overflow:hidden;background:#f3f3f3!important;--pw:min(340px,52cqw);--lt:calc(30cqh - var(--pw) * .055)}
+@media (max-width:900px){.ljcov{--lt:calc(52cqh - var(--pw) * .055)}.mpc .ljcov{--lt:calc(30cqh - var(--pw) * .055)}}
+.ljcov .lcg{display:none!important}
 .ljcov .lcg{position:absolute;left:50%;top:58%;width:95cqmin;height:95cqmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(254,100,32,.55),rgba(254,100,32,.14) 55%,transparent 75%);filter:blur(8px);animation:lcg 7s ease-in-out infinite}
 .ljcov .lcw{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:600 30cqw/1 "Geist",sans-serif;letter-spacing:-.065em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(254,100,32,.22),rgba(254,100,32,0) 80%);-webkit-background-clip:text;background-clip:text;animation:lcw 18s linear infinite alternate}
 .ljcov .lcr{position:absolute;left:50%;top:87cqh;width:62cqmin;height:12cqmin;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(254,100,32,.35);box-shadow:0 0 40px rgba(254,100,32,.25),inset 0 0 30px rgba(254,100,32,.18)}
-.ljcov img.lcm{position:absolute!important;inset:12cqh auto auto 50%!important;height:108cqh!important;width:calc(108cqh * 444 / 921)!important;max-width:none!important;transform:translateX(-50%)!important;animation:none!important;display:block;object-fit:contain!important}
+.ljcov img.lcm{position:absolute!important;inset:var(--lt) auto auto 50%!important;width:var(--pw)!important;height:auto!important;max-width:none!important;transform:translateX(-50%)!important;animation:none!important;display:block;object-fit:contain!important;filter:drop-shadow(0 24px 40px rgba(0,0,0,.18))}
 .ljcov .lcf{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,rgba(11,11,12,.85),transparent)}
 @keyframes lcm{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-2.2%)}}
 @keyframes lcg{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
@@ -1569,7 +1571,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .mpc .im .bg.tcov{background:#f3f3f3;display:flex;align-items:flex-end;justify-content:center}
 .mpc .im .bg.soonv span{font-size:clamp(28px,4vw,64px)}
 .sp-frame .vis.ljcov img.lcm{transition:top 1s var(--ease)!important}
-.sp-media:hover .vis.cur.ljcov img.lcm{top:calc(12cqh - 14px)!important}
+.sp-media:hover .vis.cur.ljcov img.lcm{top:calc(var(--lt) - 14px)!important}
 .lj .ljmf .pair figure{overflow:visible}
 .lj .ljlive{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:500 14px/1 "Geist",sans-serif;text-decoration:none;transition:background .3s,border-color .3s,color .3s}
 .lj .ljlive i{font-style:normal;color:var(--accent);transition:transform .3s var(--ease)}
