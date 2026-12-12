@@ -1583,9 +1583,10 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 .sp-frame .vis.ljcov .lcx{transition:top 1s var(--ease)}
 .sp-media:hover .vis.cur.ljcov .lcx{top:calc(var(--lt) - 14px)}
 .lj .ljmf .pair figure{overflow:visible}
-.lj .ljlive{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:500 14px/1 "Geist",sans-serif;text-decoration:none;transition:background .3s,border-color .3s,color .3s}
-.lj .ljlive i{font-style:normal;color:var(--accent);transition:transform .3s var(--ease)}
-.lj .ljlive:hover{background:#fff;color:#111;border-color:#fff}.lj .ljlive:hover i{transform:translate(2px,-2px)}
+.lj .ljlive{position:absolute;z-index:5;left:50%;top:calc(100% + 16px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:0 0 4px;color:#fff;font:500 15px/1.2 "Geist",sans-serif;text-decoration:none;border-bottom:1.5px solid currentColor;transition:color .3s}
+.lj .ljmf .pair.on .ljlive{pointer-events:auto;cursor:pointer}
+.lj .ljlive i{font-style:normal;transition:transform .3s var(--ease)}
+.lj .ljlive:hover{color:var(--accent)}.lj .ljlive:hover i{transform:translate(2px,-2px)}
 .lj .ljdh{margin-top:clamp(96px,12vw,160px)}
 /* keep the active cover on top: the Travel notice phone renders in a shadow root that ignores the parent visibility */
 .sp-frame .vis{z-index:0}.sp-frame .vis.on{z-index:1}.sp-frame .vis.cur{z-index:2}
