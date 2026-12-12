@@ -1592,7 +1592,7 @@ figure.pf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16p
 :is(.c2,.tcov,.ljcov) .ph{touch-action:pan-y pinch-zoom}
 /* ===== Spinola P2P case ===== */
 .spn .ph.real,.tcov.spc .ph{background:#121212!important}
-.tcov.ljc .ph.real{background:#f1f2f4!important}
+.tcov.ljc .ph.real,.lj .ph.ljhph{background:#f1f2f4!important}
 .spn .ph.real img,.tcov.spc .ph img{object-position:top}
 .spn .ba .tgt{margin:6px 0 -4px;font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .spn .spk .bv .n{font-size:clamp(36px,3.4vw,52px);white-space:nowrap}
@@ -2479,7 +2479,7 @@ function renderLJ(c){
       <h1 data-r="words">${c.title}</h1><p data-r style="--d:.45s">${c.sub}</p>
       <div class="hmeta" data-r style="--d:.6s">${v.meta.map(m=>`<div class="m${m[2]?' out':''}"><p class="ml">${m[0]}</p><p class="mv">${m[1]}</p></div>`).join('')}<p class="rt">${v.read}</p></div>
     </div>
-    <div class="hvph hs" aria-hidden="true"><div class="pwin ljw"><img class="lcm" src="assets/lj/lj-still.webp" alt="" decoding="async"></div></div>
+    <div class="hvph hs" aria-hidden="true"><div class="pwin"><div class="hsw"><div class="ph real ljhph"><img src="assets/lj/card-mob.jpg" alt="" decoding="async"></div></div></div></div>
   </header>
 
   <section class="sec" data-sec="ov"><div class="inner">
