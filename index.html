@@ -3500,7 +3500,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
 /* music toggle: YouTube IFrame API, loaded only when the visitor asks for music. Volume eases to 30%. */
 (() => {
   const btn = document.querySelector('#fnav .mus'); if (!btn) return;
-  const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 15;
+  const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 10;
   let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null;
   const mt = btn.querySelector('.mt');
   const title = () => { try { const d = pl.getVideoData(); if (d && d.title) mt.textContent = '♪ ' + d.title.replace(/\s*[\[(][^\])]*[\])]\s*/g, ' ').trim().slice(0, 48); } catch (e) {} };
