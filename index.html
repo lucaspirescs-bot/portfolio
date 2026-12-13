@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('nv-wait');setTimeout(function(){document.documentElement.classList.remove('nv-wait')},3000)}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucas Pires · Product Designer</title>
@@ -1704,6 +1705,26 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 .lj .ba.ljk .bf .ar2{color:var(--accent);font-size:15px}
 .lj .ba.ljk .bv .n,.lj .ba.ljk .bv .n.sm{font-size:clamp(36px,3.4vw,52px);white-space:nowrap}
 .spn .ph.real>img.fitw{width:100%!important;height:auto!important;object-fit:contain!important}
+
+/* header v2 (ref premotio.com): white glass pill, hairline, per-letter roll, staged entrance. Size unchanged. */
+.fnav .nav{border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(29,29,31,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.fnav .btn,.fnav .lang,.fnav .lang button{border-radius:999px}
+.fnav .nav .links a::after{display:none}
+.fnav .rc{position:relative;display:inline-block;white-space:nowrap}
+.fnav .rc.set>.t{color:transparent}
+.fnav .rc .frl-s{position:absolute;inset:-.15em -.15em -.2em;padding:.15em .15em .2em;overflow:hidden;pointer-events:none;visibility:hidden}
+.fnav .rc.set .frl-s{visibility:inherit}
+.fnav .rc .frl-l{position:absolute;top:.15em;left:.15em;right:.15em;bottom:.2em;white-space:pre}
+.fnav .rc .frl-l i{display:inline-block;font-style:normal}
+.fnav .rc .frl-l i::before{content:attr(data-c)}
+.fnav .rc .frl-l.frl-a i{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*25ms)}
+.fnav .rc .frl-l.frl-b i{transform-origin:50% 0;transform:translateY(135%) scaleY(1.3);transition:transform .45s cubic-bezier(.215,.61,.355,1) calc(var(--i)*25ms)}
+@media (hover:hover){
+.fnav a:hover .rc .frl-l.frl-a i{transform:translateY(-135%) scaleY(1.3);transition:transform .45s cubic-bezier(.215,.61,.355,1) calc(var(--i)*25ms)}
+.fnav a:hover .rc .frl-l.frl-b i{transform:none;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*25ms)}}
+html.hd-init .fnav{transition:none}
+@media (prefers-reduced-motion:reduce){.fnav .rc .frl-l i{transition:none!important}}
+html.nv-wait .fnav .nav{visibility:hidden}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1714,9 +1735,9 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 <!-- floating nav (appears on scroll, always on case pages) -->
 <div class="fnav" id="fnav">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#home">Lucas Pires</a>
-    <div class="links"><a href="#cases">Cases</a><a href="#about">About me</a><a href="#contact">Contact</a></div>
-    <div class="nr"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div><a class="btn" href="#contact"><span class="roll">Let's Talk</span></a></div>
+    <a class="brand" href="#home"><span class="rc"><span class="t">Lucas Pires</span></span></a>
+    <div class="links"><a href="#cases"><span class="rc"><span class="t">Cases</span></span></a><a href="#about"><span class="rc"><span class="t">About me</span></span></a><a href="#contact"><span class="rc"><span class="t">Contact</span></span></a></div>
+    <div class="nr"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div><a class="btn" href="#contact"><span class="rc"><span class="t">Let's Talk</span></span></a></div>
   </nav>
 </div>
 
@@ -3424,6 +3445,36 @@ document.addEventListener('click', e => { const b = e.target.closest('.lang butt
 route();
 setLang(LANG, true);
 requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
+/* header v2: per-letter roll (ref premotio.com). Rebuilt when i18n changes the text. */
+(() => {
+  const nav = document.querySelector('#fnav .nav'); if (!nav) return;
+  const build = rc => {
+    const t = rc.querySelector('.t'); const txt = t.textContent;
+    if (rc.dataset.b === txt) return; rc.dataset.b = txt;
+    rc.querySelector('.frl-s')?.remove();
+    const chars = [...txt];
+    const line = cls => `<span class="frl-l ${cls}">${chars.map((c, k) => `<i style="--i:${k}" data-c="${c.replace(/"/g, '&quot;')}"></i>`).join('')}</span>`;
+    rc.insertAdjacentHTML('beforeend', `<span class="frl-s" aria-hidden="true">${line('frl-a')}${line('frl-b')}</span>`);
+    rc.classList.add('set');
+  };
+  const all = () => nav.querySelectorAll('.rc').forEach(build);
+  all();
+  new MutationObserver(() => all()).observe(nav, { subtree: true, characterData: true, childList: true });
+  /* entrance: bar drops in, letters rise with a soft overshoot, controls reveal from below */
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !nav.animate) { document.documentElement.classList.remove('nv-wait'); return; }
+  const go = () => {
+    document.documentElement.classList.remove('nv-wait');
+    const D = 600, back = 'cubic-bezier(.34,1.56,.64,1)', p3 = 'cubic-bezier(.215,.61,.355,1)';
+    nav.animate([{ transform: 'translateY(calc(-100% - 30px))' }, { transform: 'none' }], { duration: 450, delay: D, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    nav.querySelectorAll('.rc').forEach((rc, w) => {
+      if (rc.closest('.btn')) return;
+      rc.querySelectorAll('.frl-a i').forEach((c, k) => c.animate([{ transform: 'translateY(135%) scaleY(1.3)', transformOrigin: '50% 0' }, { transform: 'none', transformOrigin: '50% 0' }], { duration: 700, delay: D + 80 + w * 50 + k * 15, easing: back, fill: 'backwards' }));
+    });
+    [...nav.querySelectorAll('.nr > *')].forEach((el, k) => el.animate([{ transform: 'translateY(110%)', clipPath: 'inset(-6px -6px 110% -6px)' }, { transform: 'none', clipPath: 'inset(-6px -6px 0% -6px)' }], { duration: 700, delay: D + 300 + k * 60, easing: p3, fill: 'backwards' }));
+  };
+  document.fonts?.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => { all(); go(); }) : go();
+})();
+
 }
 
 /* ---------- v32 projects showcase ---------- */
