@@ -2830,6 +2830,9 @@ function navTarget(h){
 function navTo(h){ const y = navTarget(h); if (y === null) return; if (window.SS) SS.to(y); else scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); }
 document.addEventListener('click', e => { const a = e.target.closest('.links a[href="#cases"], .links a[href="#about"], .links a[href="#contact"]'); if (!a) return;
   const h = a.getAttribute('href').slice(1); if (current === 'home') { e.preventDefault(); history.replaceState(null, '', '#' + h); navTo(h); } });
+/* logo click on the home: glide back to the first fold */
+document.addEventListener('click', e => { const a = e.target.closest('.brand[href="#home"]'); if (!a || current !== 'home') return;
+  e.preventDefault(); history.replaceState(null, '', '#home'); if (window.SS) SS.to(0); else scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
 let current = null, firstRoute = true;
 try { history.scrollRestoration = 'manual'; } catch(e) {}
 function route(){
