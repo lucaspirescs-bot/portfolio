@@ -3500,8 +3500,10 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
 /* music toggle: YouTube IFrame API, loaded only when the visitor asks for music. Volume eases to 30%. */
 (() => {
   const btn = document.querySelector('#fnav .mus'); if (!btn) return;
-  const VID = '8hdsH3HiCZg', VOL = 30;
-  let pl = null, ready = false, on = false, ramp = null, tipT = null;
+  const VID = '8hdsH3HiCZg', LIST = 'RD8hdsH3HiCZg', VOL = 30;
+  let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null;
+  const mt = btn.querySelector('.mt');
+  const title = () => { try { const d = pl.getVideoData(); if (d && d.title) mt.textContent = '♪ ' + d.title.replace(/\s*[\[(][^\])]*[\])]\s*/g, ' ').trim().slice(0, 48); } catch (e) {} };
   const lab = () => btn.setAttribute('aria-label', on ? (LANG === 'pt' ? 'Pausar música' : 'Pause music') : (LANG === 'pt' ? 'Tocar música' : 'Play music'));
   const fade = (to, ms, done) => { clearInterval(ramp); if (!pl) return; let v = pl.getVolume ? pl.getVolume() : 0; const st = (to - v) / (ms / 50);
     ramp = setInterval(() => { v += st; if ((st >= 0 && v >= to) || (st < 0 && v <= to)) { v = to; clearInterval(ramp); done && done(); } try { pl.setVolume(Math.round(v)); } catch (e) {} }, 50); };
@@ -3510,14 +3512,17 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
   const start = () => { try { pl.setVolume(0); pl.playVideo(); } catch (e) {} };
   const build = () => {
     btn.classList.add('load');
-    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; host.setAttribute('aria-hidden', 'true');
+    host && host.remove(); host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; host.setAttribute('aria-hidden', 'true');
     const d = document.createElement('div'); host.appendChild(d); document.body.appendChild(host);
     pl = new YT.Player(d, { videoId: VID, width: 1, height: 1, host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, disablekb: 1, rel: 0 },
+      playerVars: useList ? { autoplay: 1, controls: 0, listType: 'playlist', list: LIST, playsinline: 1, disablekb: 1, rel: 0 } : { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, disablekb: 1, rel: 0 },
       events: {
         onReady: () => { ready = true; if (on) start(); },
-        onStateChange: e => { if (e.data === 1) { btn.classList.remove('load'); if (on) { fade(VOL, 1600); tip(); } } },
-        onError: () => { btn.classList.remove('load'); set(false); btn.hidden = true; }
+        onStateChange: e => {
+          if (e.data === 1) { btn.classList.remove('load'); title(); if (on) { if (pl.getVolume() < VOL) fade(VOL, 1600); tip(); } }
+          if (e.data === 0 && useList && on) { try { pl.playVideoAt(0); } catch (err) {} }
+        },
+        onError: () => { if (useList) { useList = false; ready = false; try { pl.destroy(); } catch (err) {} build(); return; } btn.classList.remove('load'); set(false); btn.hidden = true; }
       } });
   };
   btn.addEventListener('click', () => {
