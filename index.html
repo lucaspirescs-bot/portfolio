@@ -1749,6 +1749,7 @@ html.nv-wait .fnav .nav{visibility:hidden}
 @media (hover:hover){.fnav .mus.on:hover .mt{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:900px){.fnav .mus{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.fnav .mus.on .eq i{animation:none;height:9px}.fnav .mus.load .eq i{animation:none}}
+@media not all and (hover:hover) and (pointer:fine) and (min-width:901px){.fnav .mus{display:none!important}}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -3497,44 +3498,57 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
     if (el && !el.disabled) play();
   }, { passive: true, capture: true });
 })();
-/* music toggle: YouTube IFrame API, loaded only when the visitor asks for music. Volume eases to 30%. */
+/* music toggle: YouTube IFrame API. The player is prepared on the visitor's first interaction (no autoplay),
+   so a tap on the button can call playVideo() synchronously, which mobile browsers require. Volume eases to 10%
+   (iOS ignores setVolume: there the device volume applies). */
 (() => {
   const btn = document.querySelector('#fnav .mus'); if (!btn) return;
+  const desk = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches;  /* music is desktop only */
   const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 10;
-  let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null;
-  const mt = btn.querySelector('.mt');
+  let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null, api = null, chk = null;
+  const mt = btn.querySelector('.mt'), PT = () => LANG === 'pt';
   const title = () => { try { const d = pl.getVideoData(); if (d && d.title) mt.textContent = '♪ ' + d.title.replace(/\s*[\[(][^\])]*[\])]\s*/g, ' ').trim().slice(0, 48); } catch (e) {} };
-  const lab = () => btn.setAttribute('aria-label', on ? (LANG === 'pt' ? 'Pausar música' : 'Pause music') : (LANG === 'pt' ? 'Tocar música' : 'Play music'));
-  const fade = (to, ms, done) => { clearInterval(ramp); if (!pl) return; let v = pl.getVolume ? pl.getVolume() : 0; const st = (to - v) / (ms / 50);
+  const lab = () => btn.setAttribute('aria-label', on ? (PT() ? 'Pausar música' : 'Pause music') : (PT() ? 'Tocar música' : 'Play music'));
+  const fade = (to, ms, done) => { clearInterval(ramp); if (!pl) return; let v = 0; try { v = pl.getVolume(); } catch (e) {} const st = (to - v) / Math.max(ms / 50, 1);
     ramp = setInterval(() => { v += st; if ((st >= 0 && v >= to) || (st < 0 && v <= to)) { v = to; clearInterval(ramp); done && done(); } try { pl.setVolume(Math.round(v)); } catch (e) {} }, 50); };
-  const tip = () => { btn.classList.add('mtip'); clearTimeout(tipT); tipT = setTimeout(() => btn.classList.remove('mtip'), 2600); };
-  const set = v => { on = v; btn.classList.toggle('on', v); btn.setAttribute('aria-pressed', String(v)); lab(); };
-  const start = () => { try { pl.setVolume(0); pl.playVideo(); } catch (e) {} };
+  const tip = (txt, ms = 2600) => { if (txt) mt.textContent = txt; btn.classList.add('mtip'); clearTimeout(tipT); tipT = setTimeout(() => btn.classList.remove('mtip'), ms); };
+  const set = v => { on = v; btn.classList.toggle('on', v); btn.setAttribute('aria-pressed', String(v)); if (!v) btn.classList.remove('load'); lab(); };
+  const play = () => {
+    try { pl.setVolume(1); pl.unMute && pl.unMute(); pl.playVideo(); } catch (e) {}
+    clearTimeout(chk); chk = setTimeout(() => { let st = -1; try { st = pl.getPlayerState(); } catch (e) {}
+      if (on && st !== 1 && st !== 3) { set(false); tip(PT() ? '♪ Toque de novo para tocar' : '♪ Tap again to play', 3200); } }, 4000);
+  };
+  const loadApi = () => api || (api = new Promise((res, rej) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
+    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; sc.onerror = rej; document.head.appendChild(sc);
+  }));
   const build = () => {
-    btn.classList.add('load');
-    host && host.remove(); host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; host.setAttribute('aria-hidden', 'true');
+    host && host.remove(); host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden'; host.setAttribute('aria-hidden', 'true');
     const d = document.createElement('div'); host.appendChild(d); document.body.appendChild(host);
-    pl = new YT.Player(d, { videoId: VID, width: 1, height: 1, host: 'https://www.youtube-nocookie.com',
-      playerVars: useList ? { autoplay: 1, controls: 0, listType: 'playlist', list: LIST, loop: 1, playsinline: 1, disablekb: 1, rel: 0 } : { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, disablekb: 1, rel: 0 },
+    const pv = { autoplay: 0, controls: 0, playsinline: 1, disablekb: 1, rel: 0, loop: 1 };
+    Object.assign(pv, useList ? { listType: 'playlist', list: LIST } : { playlist: VID });
+    pl = new YT.Player(d, { videoId: VID, width: 200, height: 200, host: 'https://www.youtube-nocookie.com', playerVars: pv,
       events: {
-        onReady: () => { ready = true; if (on) start(); },
+        onReady: () => { ready = true; if (on) play(); },
         onStateChange: e => {
-          if (e.data === 1) { btn.classList.remove('load'); title(); if (on) { if (pl.getVolume() < VOL) fade(VOL, 1600); tip(); } }
+          if (e.data === 1) { btn.classList.remove('load'); title(); if (on) { fade(VOL, 1600); tip(); } else { try { pl.pauseVideo(); } catch (err) {} } }
           if (e.data === 0 && useList && on) { try { pl.playVideoAt(0); } catch (err) {} }
         },
-        onError: () => { if (useList) { useList = false; ready = false; try { pl.destroy(); } catch (err) {} build(); return; } btn.classList.remove('load'); set(false); btn.hidden = true; }
+        onError: () => { if (useList) { useList = false; ready = false; try { pl.destroy(); } catch (err) {} build(); return; } set(false); btn.hidden = true; }
       } });
   };
+  const prep = () => { if (pl || !desk()) return; loadApi().then(() => { if (!pl) build(); }).catch(() => {}); };
+  /* warm up on the first sign of interaction, so the later tap plays at once */
+  const once = () => { ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(t => removeEventListener(t, once, true)); prep(); };
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(t => addEventListener(t, once, { capture: true, passive: true }));
+  btn.addEventListener('pointerenter', prep); btn.addEventListener('focus', prep);
   btn.addEventListener('click', () => {
-    if (on) { set(false); btn.classList.remove('load'); fade(0, 600, () => { try { pl.pauseVideo(); } catch (e) {} }); return; }
-    set(true);
-    if (pl && ready) { btn.classList.add('load'); start(); return; }
-    if (pl) return;
-    if (window.YT && YT.Player) return build();
-    btn.classList.add('load');
-    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); build(); };
-    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
-    sc.onerror = () => { btn.classList.remove('load'); set(false); }; document.head.appendChild(sc);
+    if (on) { set(false); clearTimeout(chk); fade(0, 500, () => { try { pl.pauseVideo(); } catch (e) {} }); return; }
+    set(true); btn.classList.add('load');
+    if (pl && ready) return play();   /* synchronous, inside the tap */
+    prep();
   });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#fnav .lang button')) setTimeout(lab, 0); });
   lab();
