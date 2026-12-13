@@ -1706,7 +1706,7 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 .lj .ba.ljk .bv .n,.lj .ba.ljk .bv .n.sm{font-size:clamp(36px,3.4vw,52px);white-space:nowrap}
 .spn .ph.real>img.fitw{width:100%!important;height:auto!important;object-fit:contain!important}
 
-/* header v2 (ref premotio.com): white glass, hairline, staged entrance. SITE-WIDE letter roll on every button/link (.rh host > .rc). Size unchanged. */
+/* header v2 (ref premotio.com): white glass, hairline, staged entrance. letter roll only in the header (Pires rejected it site-wide). Size unchanged. */
 .fnav .nav{background:rgba(255,255,255,.5);border:1px solid rgba(29,29,31,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none;transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .fnav .nav .links a::after{display:none}
 .rc{position:relative;display:inline-block;white-space:nowrap}
@@ -1719,8 +1719,8 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 .rc .frl-l.frl-a frl-c{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*25ms)}
 .rc .frl-l.frl-b frl-c{transform-origin:50% 0;transform:translateY(135%) scaleY(1.3);transition:transform .45s cubic-bezier(.215,.61,.355,1) calc(var(--i)*25ms)}
 @media (hover:hover){
-.rh:hover .rc .frl-l.frl-a frl-c{transform:translateY(-135%) scaleY(1.3);transition:transform .45s cubic-bezier(.215,.61,.355,1) calc(var(--i)*25ms)}
-.rh:hover .rc .frl-l.frl-b frl-c{transform:none;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*25ms)}}
+.fnav a:hover .rc .frl-l.frl-a frl-c{transform:translateY(-135%) scaleY(1.3);transition:transform .45s cubic-bezier(.215,.61,.355,1) calc(var(--i)*25ms)}
+.fnav a:hover .rc .frl-l.frl-b frl-c{transform:none;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*25ms)}}
 html.hd-init .fnav{transition:none}
 @media (prefers-reduced-motion:reduce){.rc .frl-l frl-c{transition:none!important}}
 html.nv-wait .fnav .nav{visibility:hidden}
@@ -3470,33 +3470,37 @@ document.addEventListener('click', e => { const b = e.target.closest('.lang butt
 route();
 setLang(LANG, true);
 requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
-/* UI click sound: our own synthesized single soft tock, very quiet (Pires: minimal, extremely subtle). Built at runtime, no audio file. */
+/* UI click sound: our own synthesized mouse click (Pires: like a real mouse, a bit more subtle).
+   A crisp "press" on pointerdown and a softer, slightly higher "release" on pointerup. Built at runtime, no audio file. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  let ctx = null, bufs = null, k = 0;
-  const make = (c, seed, jit) => {   /* one soft, round "tock": pitch drops fast, short decay, a whisper of air on the attack */
-    const sr = c.sampleRate, n = Math.round(.08 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
+  let ctx = null, bufs = null, armed = false;
+  const make = (c, seed, amp, up) => {
+    const sr = c.sampleRate, n = Math.round(.03 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
     let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280 * 2 - 1;
-    const nz = new Float32Array(n); for (let i = 0; i < n; i++) nz[i] = rnd();
-    let ph = 0, m = 0;
-    for (let i = 0; i < n; i++) { const t = i / sr; let a = 0; for (let k = Math.max(0, i - 5); k <= i; k++) a += nz[k];
-      ph += 2 * Math.PI * (620 + 1100 * Math.exp(-t / .004)) * jit / sr;
-      y[i] = Math.sin(ph) * Math.min(t / .0012, 1) * Math.exp(-t / .016) + a / 6 * .12 * Math.exp(-t / .0007); m = Math.max(m, Math.abs(y[i])); }
-    for (let i = 0; i < n; i++) y[i] *= .06 / m;
+    const w = new Float32Array(n); for (let i = 0; i < n; i++) w[i] = rnd();
+    let m = 0, T = 2 * Math.PI;
+    for (let i = 0; i < n; i++) { const t = i / sr, hp = w[i] - (w[Math.max(0, i - 1)] + w[i] + w[Math.min(n - 1, i + 1)]) / 3;
+      y[i] = (.9 * Math.sin(T * 2800 * up * t) * Math.exp(-t / .0022) + .6 * Math.sin(T * 4700 * up * t) * Math.exp(-t / .0011)
+        + .35 * Math.sin(T * 1250 * up * t) * Math.exp(-t / .005) + .7 * hp * Math.exp(-t / .0005)) * Math.min(t / .0002, 1);
+      m = Math.max(m, Math.abs(y[i])); }
+    for (let i = 0; i < n; i++) y[i] *= amp / m;
     return b;
   };
-  const play = () => {
-    try {
-      if (!ctx) { ctx = new AC(); bufs = [make(ctx, 1, 1), make(ctx, 2, .97)]; }
-      if (ctx.state === 'suspended') ctx.resume();
-      const s = ctx.createBufferSource(); s.buffer = bufs[k++ % 2]; s.connect(ctx.destination); s.start();
-    } catch (e) {}
-  };
+  const play = i => { try {
+    if (!ctx) { ctx = new AC(); bufs = [make(ctx, 1, .05, 1), make(ctx, 7, .022, 1.08)]; }
+    if (ctx.state === 'suspended') ctx.resume();
+    const s = ctx.createBufferSource(); s.buffer = bufs[i]; s.connect(ctx.destination); s.start();
+  } catch (e) {} };
+  const SEL = 'a[href],button,[role=button],[data-href],.sp-media,label,summary';
   document.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    const el = e.target.closest && e.target.closest('a[href],button,[role=button],[data-href],.sp-media,label,summary');
-    if (el && !el.disabled) play();
+    const el = e.target.closest && e.target.closest(SEL);
+    if (el && !el.disabled) { armed = true; play(0); }
   }, { passive: true, capture: true });
+  const up = () => { if (armed) { armed = false; play(1); } };
+  document.addEventListener('pointerup', up, { passive: true, capture: true });
+  document.addEventListener('pointercancel', () => { armed = false; }, { passive: true, capture: true });
 })();
 /* music toggle: YouTube IFrame API. The player is prepared on the visitor's first interaction (no autoplay),
    so a tap on the button can call playVideo() synchronously, which mobile browsers require. Volume eases to 10%
@@ -3552,43 +3556,6 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
   });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#fnav .lang button')) setTimeout(lab, 0); });
   lab();
-})();
-/* site-wide letter roll: every button and text link gets the header's premotio-style hover (Pires: same interaction everywhere) */
-(() => {
-  if (!document.documentElement.animate) return;
-  const HOST = 'a[href],button,[role=button]';
-  const SKIP = '.ph,.sp-media,.thumb,.mpc,.copy,.x,.pctl,.mus,.wkc,.wkc *,.brand,#hnav,#hnav *,.sp-frame,[data-norl],svg';
-  const ok = el => el.closest && !el.closest(SKIP) && !el.matches('.role-box') && !el.querySelector('img,svg,video,canvas,.tcov');
-  const wrap = tn => {
-    const m = tn.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/); if (!m || !m[2]) return;
-    const rc = document.createElement('span'); rc.className = 'rc'; const t = document.createElement('span'); t.className = 't'; t.textContent = m[2]; rc.appendChild(t);
-    const f = document.createDocumentFragment(); if (m[1]) f.append(m[1]); f.append(rc); if (m[3]) f.append(m[3]); tn.replaceWith(f);
-  };
-  const rollify = el => {
-    if (el.querySelector('.rc') || !ok(el)) return;
-    /* mixed content (e.g. "<span class=ar>02</span>Travel notice"): keep its PT translation on the wrapped text */
-    let pts = null; const key = typeof I18N !== 'undefined' && el.children.length && I18N[trNorm(el.innerHTML)];
-    if (key) { const d = document.createElement('div'); d.innerHTML = key; pts = [...d.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()).map(n => n.nodeValue.trim()); }
-    let ti = 0;
-    [...el.childNodes].forEach(n => {
-      if (n.nodeType === 3 && n.nodeValue.trim()) { const pt = pts && pts[ti++]; wrap(n); if (pt) { const t = el.querySelectorAll('.rc > .t'); t[t.length - 1].dataset.pt = pt; } }
-      else if (n.nodeType === 1 && /^(SPAN|B|STRONG|EM)$/.test(n.tagName) && (!n.className || n.className === '') && n.childNodes.length === 1 && n.firstChild.nodeType === 3 && n.firstChild.nodeValue.trim()) wrap(n.firstChild);
-    });
-  };
-  const build = rc => {
-    const t = rc.querySelector(':scope > .t'); if (!t) return; const txt = t.textContent;
-    const h = rc.closest(HOST); h && h.classList.add('rh');
-    if (rc.dataset.b === txt) return; rc.dataset.b = txt;
-    rc.querySelector(':scope > .frl-s')?.remove();
-    const line = cls => `<span class="frl-l ${cls}">${[...txt].map((c, k) => `<frl-c style="--i:${k}" data-c="${c.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></frl-c>`).join('')}</span>`;
-    rc.insertAdjacentHTML('beforeend', `<span class="frl-s" aria-hidden="true">${line('frl-a')}${line('frl-b')}</span>`);
-    rc.classList.add('set');
-  };
-  const scan = () => { document.querySelectorAll(HOST).forEach(rollify); document.querySelectorAll('.rc').forEach(build); };
-  let tm = null; const later = () => { if (!tm) tm = setTimeout(() => { tm = null; scan(); }, 120); };
-  scan();
-  new MutationObserver(ms => { for (const m of ms) { const n = m.target.nodeType === 3 ? m.target.parentNode : m.target; if (n && n.closest && (n.closest(HOST) || m.addedNodes.length)) { later(); return; } } })
-    .observe(document.body, { subtree: true, childList: true, characterData: true });
 })();
 /* header v2: per-letter roll (ref premotio.com). Rebuilt when i18n changes the text. */
 (() => {
