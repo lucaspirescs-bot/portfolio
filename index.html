@@ -3565,6 +3565,9 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
   });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#fnav .lang button')) setTimeout(lab, 0); });
   lab();
+  /* ?musdebug shows what the YouTube player reports, to diagnose loudness on a visitor's machine */
+  if (/musdebug/.test(location.search)) { const dbg = document.createElement('div'); dbg.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#111;color:#0f0;font:12px/1.5 monospace;padding:8px 10px;border-radius:8px;white-space:pre';
+    document.body.appendChild(dbg); setInterval(() => { let t = 'player: not created'; if (pl) { try { t = `on=${on} ready=${ready} state=${pl.getPlayerState()}\nvolume=${pl.getVolume()} (target ${lvl}/${VOL}) muted=${pl.isMuted()}\nlist=${useList} ${(pl.getVideoData() || {}).video_id || ''}`; } catch (e) { t = 'err ' + e.message; } } dbg.textContent = t; }, 400); }
 })();
 /* header v2: per-letter roll (ref premotio.com). Rebuilt when i18n changes the text. */
 (() => {
