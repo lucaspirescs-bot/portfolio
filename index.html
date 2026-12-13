@@ -3444,6 +3444,34 @@ document.addEventListener('click', e => { const b = e.target.closest('.lang butt
 route();
 setLang(LANG, true);
 requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
+/* UI click sound (ref lusion.co): our own synthesized double tick, ~40ms, quiet. Built at runtime, no audio file. */
+(() => {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  let ctx = null, bufs = null, k = 0;
+  const make = (c, seed, jit) => {
+    const sr = c.sampleRate, n = Math.round(.09 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
+    let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280 * 2 - 1;
+    const nz = new Float32Array(n); for (let i = 0; i < n; i++) nz[i] = rnd();
+    for (let i = 3; i < n; i++) nz[i - 3] = (nz[i - 3] + nz[i - 2] + nz[i - 1] + nz[i]) / 4;
+    const tr = (t0, a, f1, f2) => { for (let i = Math.round(t0 * sr); i < n; i++) { const t = i / sr - t0;
+      y[i] += a * Math.min(t / .0004, 1) * (.55 * Math.sin(2 * Math.PI * f1 * jit * t) * Math.exp(-t / .009) + .45 * Math.sin(2 * Math.PI * f2 * jit * t) * Math.exp(-t / .005) + .32 * nz[i] * Math.exp(-t / .0015)); } };
+    tr(0, 1, 1320, 2110); tr(.021, .55, 1950, 1300);
+    let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(y[i])); for (let i = 0; i < n; i++) y[i] *= .1 / m;
+    return b;
+  };
+  const play = () => {
+    try {
+      if (!ctx) { ctx = new AC(); bufs = [make(ctx, 1, 1), make(ctx, 2, .95)]; }
+      if (ctx.state === 'suspended') ctx.resume();
+      const s = ctx.createBufferSource(); s.buffer = bufs[k++ % 2]; s.connect(ctx.destination); s.start();
+    } catch (e) {}
+  };
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const el = e.target.closest && e.target.closest('a[href],button,[role=button],[data-href],.sp-media,label,summary');
+    if (el && !el.disabled) play();
+  }, { passive: true, capture: true });
+})();
 /* header v2: per-letter roll (ref premotio.com). Rebuilt when i18n changes the text. */
 (() => {
   const nav = document.querySelector('#fnav .nav'); if (!nav) return;
