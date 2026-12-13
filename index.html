@@ -3108,6 +3108,20 @@ copyBtn.addEventListener('click', async () => {
   copyBtn.classList.add('ok'); clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => copyBtn.classList.remove('ok'), 1800);
 });
 
+/* ---------- haptics (touch only): navigator.vibrate on Android; on iOS 18+ Safari, toggling a hidden switch input gives a system tick ---------- */
+const haptic = (() => {
+  let lab = null;
+  const ios = () => { if (lab) return lab; const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.id = 'hpt-sw';
+    i.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true');
+    lab = document.createElement('label'); lab.htmlFor = 'hpt-sw'; lab.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; lab.setAttribute('aria-hidden', 'true');
+    document.body.append(i, lab); return lab; };
+  return (pat = 10) => { try {
+    if (navigator.vibrate) { navigator.vibrate(pat); return; }
+    const l = ios(); const n = Array.isArray(pat) ? Math.ceil(pat.length / 2) : 1;
+    for (let k = 0; k < n; k++) setTimeout(() => l.click(), k * 70);
+  } catch (e) {} };
+})();
+
 /* ---------- hero photo cards: drag to swap, tap for a message ---------- */
 const cards = [...stack.querySelectorAll('.ph')], hint = document.getElementById('hint');
 const CENTERS = {0:103, 1:231.5, 2:359.5};
@@ -3123,19 +3137,24 @@ function say(card){
   if (on) { void card.offsetWidth; card.classList.add('say'); hideHint(); }
 }
 cards.forEach(card => {
-  let sx = 0, sy = 0, pid = null, moved = false;
-  card.addEventListener('pointerdown', e => { if (e.button > 0) return; pid = e.pointerId; card.setPointerCapture(pid); sx = e.clientX; sy = e.clientY; moved = false; });
+  let sx = 0, sy = 0, pid = null, moved = false, touch = false, hold = null, slot0 = null;
+  card.addEventListener('pointerdown', e => { if (e.button > 0) return; pid = e.pointerId; card.setPointerCapture(pid); sx = e.clientX; sy = e.clientY; moved = false;
+    touch = e.pointerType === 'touch'; slot0 = card.dataset.slot;
+    if (touch) { haptic(8); clearTimeout(hold); hold = setTimeout(() => { if (pid !== null && !moved) haptic(18); }, 380); } });
   card.addEventListener('pointermove', e => {
     if (pid !== e.pointerId) return;
     const k = stack.offsetWidth ? stack.getBoundingClientRect().width / 462 : 1;
     const dx = (e.clientX - sx) / k, dy = (e.clientY - sy) / k;
     if (!moved && Math.hypot(dx, dy) < 6) return;
-    if (!moved) { moved = true; card.classList.add('drag'); stack.classList.add('dragging'); stack.style.transform = ''; cards.forEach(c => c.classList.remove('say')); }
+    if (!moved) { moved = true; clearTimeout(hold); if (touch) haptic(12); card.classList.add('drag'); stack.classList.add('dragging'); stack.style.transform = ''; cards.forEach(c => c.classList.remove('say')); }
+    if (touch) { const sr = stack.getBoundingClientRect(), r = card.getBoundingClientRect(), x = (r.left + r.width / 2 - sr.left) / (sr.width / 462);
+      let best = slot0, bd = Infinity; for (const k in CENTERS) { const d = Math.abs(CENTERS[k] - x); if (d < bd) { bd = d; best = k; } }
+      if (best !== card._ns) { if (card._ns !== undefined) haptic(6); card._ns = best; } }
     card.style.setProperty('--dx', dx + 'px'); card.style.setProperty('--dy', dy + 'px');
     card.style.setProperty('--dr', Math.max(-14, Math.min(14, dx * .05)) + 'deg');
   });
   const end = e => {
-    if (pid !== e.pointerId) return; pid = null;
+    if (pid !== e.pointerId) return; pid = null; clearTimeout(hold); delete card._ns;
     if (!moved) { say(card); return; }
     const sr = stack.getBoundingClientRect(), r = card.getBoundingClientRect();
     const x = (r.left + r.width / 2 - sr.left) / (sr.width / 462);
@@ -3143,6 +3162,7 @@ cards.forEach(card => {
     for (const k in CENTERS) { const d = Math.abs(CENTERS[k] - x); if (d < bd) { bd = d; best = k; } }
     card.classList.remove('drag'); stack.classList.remove('dragging');
     ['--dx', '--dy', '--dr'].forEach(v => card.style.removeProperty(v));
+    if (touch) haptic(best !== card.dataset.slot ? [14, 60, 22] : 10);
     swapTo(card, best);
   };
   card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
