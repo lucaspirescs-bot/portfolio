@@ -3508,12 +3508,12 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
 })();
 /* music toggle: YouTube IFrame API. The player is prepared on the visitor's first interaction (no autoplay),
    so a tap on the button can call playVideo() synchronously. It always starts MUTED and only unmutes once it is
-   playing, at volume 0, then eases to VOL (20%). A guard re-applies VOL on every new track and whenever the
+   playing, at volume 0, then eases to VOL (5%: Pires found 20% loud; the player does report 20 there). A guard re-applies VOL on every new track and whenever the
    player reports a higher volume (YouTube can restore its own saved volume). */
 (() => {
   const btn = document.querySelector('#fnav .mus'); if (!btn) return;
   const desk = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches;  /* music is desktop only */
-  const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 20;
+  const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 5;
   let lvl = 0, guard = null;
   let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null, api = null, chk = null;
   const mt = btn.querySelector('.mt'), PT = () => LANG === 'pt';
@@ -3565,9 +3565,6 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
   });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#fnav .lang button')) setTimeout(lab, 0); });
   lab();
-  /* ?musdebug shows what the YouTube player reports, to diagnose loudness on a visitor's machine */
-  if (/musdebug/.test(location.search)) { const dbg = document.createElement('div'); dbg.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#111;color:#0f0;font:12px/1.5 monospace;padding:8px 10px;border-radius:8px;white-space:pre';
-    document.body.appendChild(dbg); setInterval(() => { let t = 'player: not created'; if (pl) { try { t = `on=${on} ready=${ready} state=${pl.getPlayerState()}\nvolume=${pl.getVolume()} (target ${lvl}/${VOL}) muted=${pl.isMuted()}\nlist=${useList} ${(pl.getVideoData() || {}).video_id || ''}`; } catch (e) { t = 'err ' + e.message; } } dbg.textContent = t; }, 400); }
 })();
 /* header v2: per-letter roll (ref premotio.com). Rebuilt when i18n changes the text. */
 (() => {
