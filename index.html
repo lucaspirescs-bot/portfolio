@@ -3500,7 +3500,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
 /* music toggle: YouTube IFrame API, loaded only when the visitor asks for music. Volume eases to 30%. */
 (() => {
   const btn = document.querySelector('#fnav .mus'); if (!btn) return;
-  const VID = '8hdsH3HiCZg', LIST = 'RD8hdsH3HiCZg', VOL = 30;
+  const VID = '8hdsH3HiCZg', LIST = 'PLXf0sfmSMnRA', VOL = 30;
   let pl = null, ready = false, on = false, ramp = null, tipT = null, useList = true, host = null;
   const mt = btn.querySelector('.mt');
   const title = () => { try { const d = pl.getVideoData(); if (d && d.title) mt.textContent = '♪ ' + d.title.replace(/\s*[\[(][^\])]*[\])]\s*/g, ' ').trim().slice(0, 48); } catch (e) {} };
@@ -3515,7 +3515,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
     host && host.remove(); host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; host.setAttribute('aria-hidden', 'true');
     const d = document.createElement('div'); host.appendChild(d); document.body.appendChild(host);
     pl = new YT.Player(d, { videoId: VID, width: 1, height: 1, host: 'https://www.youtube-nocookie.com',
-      playerVars: useList ? { autoplay: 1, controls: 0, listType: 'playlist', list: LIST, playsinline: 1, disablekb: 1, rel: 0 } : { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, disablekb: 1, rel: 0 },
+      playerVars: useList ? { autoplay: 1, controls: 0, listType: 'playlist', list: LIST, loop: 1, playsinline: 1, disablekb: 1, rel: 0 } : { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, disablekb: 1, rel: 0 },
       events: {
         onReady: () => { ready = true; if (on) start(); },
         onStateChange: e => {
