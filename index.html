@@ -1724,7 +1724,7 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 html.hd-init .fnav{transition:none}
 @media (prefers-reduced-motion:reduce){.rc .frl-l frl-c{transition:none!important}}
 html.nv-wait .fnav .nav{visibility:hidden}
-.fnav .brand{display:inline-flex;align-items:center;padding-left:4px}.fnav .brand .lg{display:block;height:22px;width:auto}.fnav .brand .lg-dot{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}@media (hover:hover){.fnav .brand:hover .lg-dot{transform:translateY(-35%) scale(1.15)}}@media (prefers-reduced-motion:reduce){.fnav .brand .lg-dot{transition:none}}
+.fnav .brand{display:inline-flex;align-items:center;padding-left:4px}.fnav .brand .lg{display:block;height:22px;width:auto}.fnav .brand .lg-dot{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}.fnav .brand .lg{overflow:visible}@media (prefers-reduced-motion:reduce){.fnav .brand .lg-dot{transition:none}}
 
 /* music toggle: discreet equalizer button, plays the YouTube track at 30% (opt-in) */
 .fnav .mus{position:relative;appearance:none;border:0;cursor:pointer;width:38px;height:38px;flex:none;border-radius:999px;background:rgba(0,0,0,.06);display:grid;place-items:center;color:#111;transition:background .3s}
@@ -3659,5 +3659,28 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
 })();
 </script>
 <script>document.documentElement.classList.add('hv-b');document.querySelectorAll('.tcov').forEach(el=>startDemos(el));</script>
+<script>
+/* header logo hover: "Brasa" (ember) — dot heats up, sparks and a wisp of smoke */
+(function(){
+  const a=document.querySelector('#fnav .brand'),svg=a&&a.querySelector('svg.lg'),dot=svg&&svg.querySelector('.lg-dot');
+  if(!dot||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const NS='http://www.w3.org/2000/svg',CX=70.1,CY=-71,R=8.6,DUR=1800;
+  const el=(n,o)=>{const e=document.createElementNS(NS,n);for(const k in o)e.setAttribute(k,o[k]);return e};
+  const glow=el('circle',{cx:CX,cy:CY,r:R+3,fill:'#ff5a1f',opacity:0});svg.insertBefore(glow,dot);
+  const smoke=[0,1,2].map(()=>{const p=el('path',{fill:'none',stroke:'#9a9a95','stroke-width':1.2,'vector-effect':'non-scaling-stroke','stroke-linecap':'round',opacity:0});svg.insertBefore(p,dot);return p});
+  const sparks=[0,1,2,3].map(()=>{const c=el('circle',{r:1.2,fill:'#ffb067',opacity:0});svg.append(c);return c});
+  const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
+  const frame=t=>{
+    const heat=Math.sin(Math.PI*seg(t,0,.9));
+    dot.setAttribute('fill',heat>.05?`rgb(254,${Math.round(100-60*heat)},${Math.round(32-20*heat)})`:'#FE6420');
+    glow.setAttribute('opacity',.35*heat);glow.setAttribute('r',R+3+3*heat);
+    smoke.forEach((p,i)=>{const u=seg(t,.1+i*.12,.8+i*.08);let d='';for(let k=0;k<=12;k++){const f=k/12,y=CY-R-2-f*26*u,x=CX+(i-1)*4+Math.sin(f*6+t*8+i)*2.5*f;d+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}p.setAttribute('d',d);p.setAttribute('opacity',u>0&&u<1?(1-u)*.8:0)});
+    sparks.forEach((c,i)=>{const u=seg(t,.15+i*.15,.55+i*.15);c.setAttribute('cx',CX+Math.sin(i*2.3)*8*u);c.setAttribute('cy',CY-R-20*u);c.setAttribute('opacity',u>0&&u<1?1-u:0)});
+  };
+  let t0=null;
+  const loop=now=>{const t=cl((now-t0)/DUR);frame(t);if(t<1)requestAnimationFrame(loop);else{frame(0);t0=null}};
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||t0!==null)return;t0=performance.now();requestAnimationFrame(loop)});
+})();
+</script>
 </body>
 </html>
