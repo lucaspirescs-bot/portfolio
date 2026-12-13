@@ -3474,6 +3474,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
    A crisp "press" on pointerdown and a softer, slightly higher "release" on pointerup. Built at runtime, no audio file. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const desk = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches;  /* click sound is desktop only (Pires) */
   let ctx = null, bufs = null, armed = false;
   const make = (c, seed, amp, up) => {
     const sr = c.sampleRate, n = Math.round(.03 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
@@ -3494,7 +3495,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
   } catch (e) {} };
   const SEL = 'a[href],button,[role=button],[data-href],.sp-media,label,summary';
   document.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.pointerType !== 'mouse' || !desk()) return;
     const el = e.target.closest && e.target.closest(SEL);
     if (el && !el.disabled) { armed = true; play(0); }
   }, { passive: true, capture: true });
