@@ -3470,24 +3470,24 @@ document.addEventListener('click', e => { const b = e.target.closest('.lang butt
 route();
 setLang(LANG, true);
 requestAnimationFrame(() => document.documentElement.classList.add('hd-init'));
-/* UI click sound (ref lusion.co): our own synthesized double tick, ~40ms, quiet. Built at runtime, no audio file. */
+/* UI click sound: our own synthesized single soft tock, very quiet (Pires: minimal, extremely subtle). Built at runtime, no audio file. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   let ctx = null, bufs = null, k = 0;
-  const make = (c, seed, jit) => {
-    const sr = c.sampleRate, n = Math.round(.09 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
+  const make = (c, seed, jit) => {   /* one soft, round "tock": pitch drops fast, short decay, a whisper of air on the attack */
+    const sr = c.sampleRate, n = Math.round(.08 * sr), b = c.createBuffer(1, n, sr), y = b.getChannelData(0);
     let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280 * 2 - 1;
     const nz = new Float32Array(n); for (let i = 0; i < n; i++) nz[i] = rnd();
-    for (let i = 3; i < n; i++) nz[i - 3] = (nz[i - 3] + nz[i - 2] + nz[i - 1] + nz[i]) / 4;
-    const tr = (t0, a, f1, f2) => { for (let i = Math.round(t0 * sr); i < n; i++) { const t = i / sr - t0;
-      y[i] += a * Math.min(t / .0004, 1) * (.55 * Math.sin(2 * Math.PI * f1 * jit * t) * Math.exp(-t / .009) + .45 * Math.sin(2 * Math.PI * f2 * jit * t) * Math.exp(-t / .005) + .32 * nz[i] * Math.exp(-t / .0015)); } };
-    tr(0, 1, 1320, 2110); tr(.021, .55, 1950, 1300);
-    let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(y[i])); for (let i = 0; i < n; i++) y[i] *= .1 / m;
+    let ph = 0, m = 0;
+    for (let i = 0; i < n; i++) { const t = i / sr; let a = 0; for (let k = Math.max(0, i - 5); k <= i; k++) a += nz[k];
+      ph += 2 * Math.PI * (620 + 1100 * Math.exp(-t / .004)) * jit / sr;
+      y[i] = Math.sin(ph) * Math.min(t / .0012, 1) * Math.exp(-t / .016) + a / 6 * .12 * Math.exp(-t / .0007); m = Math.max(m, Math.abs(y[i])); }
+    for (let i = 0; i < n; i++) y[i] *= .06 / m;
     return b;
   };
   const play = () => {
     try {
-      if (!ctx) { ctx = new AC(); bufs = [make(ctx, 1, 1), make(ctx, 2, .95)]; }
+      if (!ctx) { ctx = new AC(); bufs = [make(ctx, 1, 1), make(ctx, 2, .97)]; }
       if (ctx.state === 'suspended') ctx.resume();
       const s = ctx.createBufferSource(); s.buffer = bufs[k++ % 2]; s.connect(ctx.destination); s.start();
     } catch (e) {}
