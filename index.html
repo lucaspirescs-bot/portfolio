@@ -1697,6 +1697,13 @@ html[lang=pt-BR] .spn .spco{--iy:var(--iy-pt);--cy:var(--cy-pt)}
 .spall .sc{transition:transform .5s var(--sp-e)}
 .spall .sc:hover{transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.spn .chead .hsw,.spfc .nd{animation:none!important}.spn .dv .ph,.spfc>*,.spfc .rw>*,.spwfs .wc,.spdk .ljb,.spdk .ljbv img,.spn .spst img{transform:none!important;transition:opacity .3s!important}.spn .dv .ph,.spwfs .wc,.spfc>*,.spfc .rw>*{opacity:1}.spn .dv .ph::before{display:none}}
+
+/* Laranjinha results: same card shape as Spinola KPIs (label, small line, one big value, text) */
+.lj .ba.ljk .bf{display:flex;align-items:center;gap:8px;margin:6px 0 -4px;font-size:15px;line-height:1}
+.lj .ba.ljk .bf .o{color:#aaa;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#bbb}
+.lj .ba.ljk .bf .ar2{color:var(--accent);font-size:15px}
+.lj .ba.ljk .bv .n,.lj .ba.ljk .bv .n.sm{font-size:clamp(36px,3.4vw,52px);white-space:nowrap}
+.spn .ph.real>img.fitw{width:100%!important;height:auto!important;object-fit:contain!important}
 </style>
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -2355,6 +2362,10 @@ MCOVER.spinola = '<div class="bg tcov spc"><div class="pwin"><div class="hsw"><d
   Object.keys(CASES).forEach(k => delete CASES[k]); Object.assign(CASES, o); })();
 const spI = k => `assets/sp/${LANG === 'pt' ? 'pt' : 'en'}/${k}.jpg`;
 window.spLang = () => document.querySelectorAll('img[data-sp]').forEach(i => { const s = spI(i.dataset.sp); if (!i.src.endsWith(s)) i.src = s; });
+/* screens shorter than the phone screen: fit to width (no side crop), dark fill below */
+const spFit = i => { if (i && i.matches && i.matches('.ph.real>img[data-sp]') && i.naturalWidth) i.classList.toggle('fitw', i.naturalHeight / i.naturalWidth < 1.95); };
+document.addEventListener('load', e => spFit(e.target), true);
+window.spFitAll = () => document.querySelectorAll('.ph.real>img[data-sp]').forEach(i => i.complete ? spFit(i) : 0);
 function renderSP(c){
   const v = SP, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
   const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha' || k === 'spinola'));
@@ -2435,7 +2446,7 @@ function renderSP(c){
   </div>`;
 }
 /* full flow: the phone follows the chapter list; auto-advances while on screen until the visitor picks a step */
-function startSP(root){
+function startSP(root){ setTimeout(() => window.spFitAll && spFitAll(), 50);
   const g = root.querySelector('.spfl'); if (!g) return;
   const lis = [...g.querySelectorAll('.wkc li')], ims = [...g.querySelectorAll('.spst img')], rm = matchMedia('(prefers-reduced-motion: reduce)').matches, D = 3600;
   let i = 0, tm = 0, user = false, vis = false;
@@ -2486,7 +2497,7 @@ function renderLJ(c){
   <section class="sec" data-sec="ov"><div class="inner">
     ${head('Overview','In 30 seconds')}
     <div class="tl3">${v.tldr.map((x,i)=>`<div data-r style="--d:${i*.1}s"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-    <div class="ba">${v.ba.map((b,i)=>`<div class="b${b[4]?' sm':''}" data-r style="--d:${i*.1}s"><p class="bl">${b[0]}</p><p class="bv"><span class="o">${b[1]}</span><span class="ar2">→</span><span class="n${b[4]?' sm':''}">${b[4]?b[2]:countify(b[2])}</span></p><p class="bd">${b[3]}</p></div>`).join('')}</div>
+    <div class="ba ljk">${v.ba.map((b,i)=>`<div class="b" data-r style="--d:${i*.1}s"><p class="bl">${b[0]}</p><p class="bf"><span class="o">${b[1]}</span><span class="ar2">→</span></p><p class="bv"><span class="n">${b[4]?b[2]:countify(b[2])}</span></p><p class="bd">${b[3]}</p></div>`).join('')}</div>
     <div data-r>${FOOT}</div>
   </div></section>
 
