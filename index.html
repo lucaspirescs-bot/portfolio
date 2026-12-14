@@ -1830,6 +1830,9 @@ html.nv-wait .fnav .nav{visibility:hidden}
 <script src="assets/tn/proto.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google Analytics 4. Page views are sent by the router (one per home/case view), not on load -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FXLR1QRNVJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FXLR1QRNVJ',{send_page_view:false});</script>
 </head>
 <body>
 
@@ -2949,7 +2952,12 @@ function route2(){
   }
   observe(document.getElementById('contact'));
   collectPx(); parallax(); onScroll(); if (typeof story==='function') story(); if (typeof I18N!=='undefined') docTitle();
+  gaView();
 }
+/* GA4: one page_view per view (home or a case), so each case shows as its own page */
+let gaLast = null;
+function gaView(){ if (current === gaLast || typeof gtag !== 'function') return; gaLast = current;
+  gtag('event', 'page_view', { page_location: location.origin + location.pathname + location.search + '#' + current, page_path: location.pathname + '#' + current, page_title: document.title }); }
 addEventListener('hashchange', route);
 
 /* ---------- scroll effects ---------- */
