@@ -2495,8 +2495,8 @@ function renderSP(c){
   const v = SP, head = (k,tt,id) => `<div class="sec-head center"${id?` id="${id}"`:''}><p class="sec-k" data-r>${k}</p><h2 class="sec-t" data-r style="--d:.1s">${tt}</h2></div>`;
   const others = Object.keys(CASES).filter(k => k !== c.key && (V2[k] || k === 'laranjinha' || k === 'spinola'));
   const idx = [['ov','Overview'],['pb','Problem'],['pr','Process'],['so','Solution'],['fl','Full flow'],['sc','Screens'],['le','Learnings']];
-  const im = (k, x='') => `<img data-sp="${k}" src="${spI(k)}" alt="" loading="lazy" decoding="async"${x}>`;
-  const co = c => c ? `<i class="spdim" aria-hidden="true"></i><div class="spco" aria-hidden="true" style="--cw:${c.cw}cqw;--iw:${c.iw}%;--ix:${c.ix}%;--iy-en:${c.en[0]}%;--cy-en:${c.en[1]}cqw;--iy-pt:${c.pt[0]}%;--cy-pt:${c.pt[1]}cqw"><div class="ci" style="aspect-ratio:${c.ar}">${im(c.k)}</div></div>` : '';
+  const im = (k, x='', ld='lazy') => `<img data-sp="${k}" src="${spI(k)}" alt="" loading="${ld}" decoding="async"${x}>`;
+  const co = c => c ? `<i class="spdim" aria-hidden="true"></i><div class="spco" aria-hidden="true" style="--cw:${c.cw}cqw;--iw:${c.iw}%;--ix:${c.ix}%;--iy-en:${c.en[0]}%;--cy-en:${c.en[1]}cqw;--iy-pt:${c.pt[0]}%;--cy-pt:${c.pt[1]}cqw"><div class="ci" style="aspect-ratio:${c.ar}">${im(c.k, '', 'eager')}</div></div>` : '';
   const ph = (k, c) => /-full/.test(k) ? `<div class="ph real scr"><div class="scw">${im(k)}</div></div>` : `<div class="ph real">${im(k)}${co(c)}</div>`;
   const F = v.fc, row = (lb) => `<div class="rw"><span class="tg">${lb}</span>${F.steps.map(s=>`<i class="ar" aria-hidden="true"></i><span class="nd">${s}</span>`).join('')}</div>`;
   return `<div class="c2 lj spn">
